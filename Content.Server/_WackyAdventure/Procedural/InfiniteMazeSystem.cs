@@ -113,11 +113,9 @@ public sealed class InfiniteMazeSystem : EntitySystem
             mapUid = _maps.CreateMap(mapId);
         }
 
-        // Создаём или находим основной грид лабиринта (без MapGridComponent стены и тайлы не ставятся!)
         EntityUid gridUid;
         if (!TryComp<MapGridComponent>(mapUid, out _))
         {
-            // Проверяем, нет ли уже созданного грида на этой карте
             gridUid = EntityUid.Invalid;
             var gridQuery = AllEntityQuery<MapGridComponent, TransformComponent>();
             while (gridQuery.MoveNext(out var uid, out _, out var xform))
@@ -149,7 +147,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         mazeComp.LoadedChunks.Clear();
         mazeComp.ModifiedChunks.Clear();
 
-        // Сразу прогружаем стартовую область вокруг (0, 0), чтобы админ мог телепортироваться на карту и не упасть в космос
         var grid = Comp<MapGridComponent>(gridUid);
         for (var x = -1; x <= 1; x++)
         {
@@ -207,7 +204,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         var mapId = Transform(mapUid).MapID;
         var chunkSize = chunkSet.ChunkSize;
 
-        // Собираем координаты всех сущностей с игроком (живые + агосты, но НЕ обычные призраки)
         var loaderChunks = new List<Vector2i>();
         var actorQuery = EntityQueryEnumerator<ActorComponent, TransformComponent>();
 
@@ -216,7 +212,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             if (xform.MapID != mapId)
                 continue;
 
-            // Обычные призраки имеют GhostComponent; агосты (AdminObserver) и живые персонажи — нет.
             if (HasComp<GhostComponent>(actorUid))
                 continue;
 
@@ -228,7 +223,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             loaderChunks.Add(chunkCoord);
         }
 
-        // Если на карте никого нет, не прогружаем новые чанки, но можем выгрузить нетронутые
         var desiredChunks = new HashSet<Vector2i>();
         foreach (var center in loaderChunks)
         {
@@ -241,7 +235,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             }
         }
 
-        // 1. Прогружаем недостающие чанки
         foreach (var coord in desiredChunks)
         {
             if (maze.LoadedChunks.Contains(coord))
@@ -250,7 +243,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             EnsureChunkLoaded(mapUid, maze, grid, chunkSet, coord);
         }
 
-        // 2. Выгружаем нетронутые чанки, которые вышли за UnloadRadius от всех игроков
         var toUnload = new List<Vector2i>();
         foreach (var loadedCoord in maze.LoadedChunks)
         {
@@ -293,7 +285,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         var origin = new Vector2i(chunkCoord.X * chunkSize, chunkCoord.Y * chunkSize);
         var rotation = new Angle(resolved.RotationSteps * (Math.PI / 2.0));
 
-        // Матрица трансформации точно повторяет DungeonSystem.SpawnRoom(origin, ...)
         var originTransform = Matrix3Helpers.CreateTranslation(origin.X, origin.Y);
         var roomTransform = Matrix3Helpers.CreateTransform((Vector2) roomProto.Size / 2f, rotation);
         var finalTransform = Matrix3x2.Multiply(roomTransform, originTransform);
@@ -321,7 +312,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         var minTile = new Vector2i(chunkCoord.X * chunkSize, chunkCoord.Y * chunkSize);
         var maxTile = minTile + new Vector2i(chunkSize, chunkSize);
 
-        // 1. Удаляем все сущности в границах чанка (кроме игроков и самой карты/грида)
         var bounds = new Box2(minTile, maxTile);
         var entities = _lookup.GetEntitiesIntersecting(maze.GridUid, bounds, LookupFlags.Uncontained);
         foreach (var ent in entities)
@@ -332,7 +322,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             QueueDel(ent);
         }
 
-        // 2. Удаляем декали в границах чанка
         if (TryComp<DecalGridComponent>(maze.GridUid, out var decalGrid))
         {
             foreach (var (decalUid, _) in _decals.GetDecalsIntersecting(maze.GridUid, bounds, decalGrid))
@@ -341,7 +330,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             }
         }
 
-        // 3. Очищаем тайлы чанка (Tile.Empty)
         var emptyTiles = new List<(Vector2i, Tile)>(chunkSize * chunkSize);
         for (var x = minTile.X; x < maxTile.X; x++)
         {
@@ -367,7 +355,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         if (maze.ResolvedChunks.TryGetValue(coord, out var existing))
             return existing;
 
-        // Проверяем ограничения от уже рассчитанных соседей
         var requiredOpen = DirectionFlag.None;
         var requiredClosed = DirectionFlag.None;
 
@@ -378,7 +365,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
 
         var mustHaveAnyExit = coord == Vector2i.Zero;
 
-        // Определяем, является ли эта координата особой точкой по сетке
         var isSpecial = chunkSet.SpecialChunks.Count > 0 && IsSpecialChunkCoord(maze.Seed, coord, chunkSet);
         var activePool = isSpecial ? chunkSet.SpecialChunks : chunkSet.Chunks;
 
@@ -407,7 +393,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             }
         }
 
-        // Если для особого чанка не нашлось идеального стыка — откатываемся к обычным коридорам, чтобы не сломать геометрию лабиринта
         if (candidates.Count == 0 && isSpecial)
         {
             foreach (var entry in chunkSet.Chunks)
@@ -430,7 +415,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
         }
 
 
-        // Крайний фоллбэк: берём первый чанк из списка
         if (candidates.Count == 0)
         {
             var fallback = chunkSet.Chunks[0];
@@ -439,7 +423,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             return resolvedFallback;
         }
 
-        // Детерминированный RNG от (Seed, X, Y)
         var chunkSeed = HashCode.Combine(maze.Seed, coord.X, coord.Y);
         var rng = new Random(chunkSeed);
         var roll = rng.NextFloat(0f, totalWeight);
@@ -477,9 +460,6 @@ public sealed class InfiniteMazeSystem : EntitySystem
             requiredClosed |= ourSideFacingNeighbor;
     }
 
-    /// <summary>
-    /// Поворачивает битовую маску сторон света против часовой стрелки на rotSteps * 90° (стандарт для Angle в RobustToolbox).
-    /// </summary>
     private static DirectionFlag RotateDirectionFlag(DirectionFlag flags, int rotSteps)
     {
         var result = flags;
