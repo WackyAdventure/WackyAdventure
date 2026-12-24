@@ -1,0 +1,23 @@
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: ClothingOuterQuantumArmor
+  name: квантовая броня
+  description: Экспериментальный экзо-каркас с фазовым смещением. Пропускает пули и лазеры сквозь носителя, пока стабильность матрицы не упадёт до нуля.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.9
+        Heat: 0.9
+  - type: QuantumArmor
+    maxStability: 100
+    drainPerHit: 10 # 10 попаданий сносят броню в 0 (дробовик или пулемёт ломают мгновенно)
+    rechargeRate: 5 # полный заряд с нуля за 20 секунд
+    rechargeDelay: 4 # задержка перед началом регена после попадания
+    destabilizedDamageMultiplier: 1.5

@@ -1,0 +1,29 @@
+- type: entity
+  id: ActionLocustPossess
+  name: Вселиться в консоль
+  description: Вселиться в консоль и вылезти через 60 секунд.
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/_WackyAdventure/Interface/Actions/action_locust.rsi
+      state: possess
+  - type: TargetAction 
+    range: 10
+    checkCanAccess: false
+  - type: EntityTargetAction
+    event: !type:LocustPossessActionEvent
+
+- type: entity
+  id: ActionLocustExtractHeart
+  name: Поглотить сердце
+  description: Извлечь и поглотить сердце у спящей или обездвиженной жертвы, не оставляя внешних следов.
+  components:
+  - type: Action
+    icon:
+      sprite: Mobs/Species/Human/organs.rsi
+      state: heart-on
+  - type: TargetAction
+    range: 1.5
+    checkCanAccess: true
+  - type: EntityTargetAction
+    event: !type:LocustExtractHeartActionEvent

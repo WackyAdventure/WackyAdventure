@@ -9,6 +9,7 @@ public enum NodeGroupID : byte
     AMEngine,
     Pipe,
     WireNet,
+    LiquidPipe,
 
     /// <summary>
     /// Group used by the TEG.

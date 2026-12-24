@@ -8,6 +8,8 @@
     state: merfitch
   - type: SpeakOnTrigger
     pack: FigurinesMerfitch
+  - type: LightDisabler
+    radius: 10
 
 - type: localizedDataset
   id: FigurinesMerfitch

@@ -1,0 +1,25 @@
+- type: entity
+  id: MobVentHand
+  parent: SimpleMobBase
+  name: бледная рука
+  description: Огромная когтистая кисть, тянущаяся из глубины биомассы.
+  components:
+    - type: Sprite
+      sprite: _WackyAdventure/Objects/Fun/Plushies/spamton.rsi
+      state: icon
+    - type: VentHandAnchor
+      maxLength: 30.0
+      grabCooldown: 4.0
+    - type: VentHandVisuals
+    - type: LightDisabler
+      radius: 7.0
+      power: 0.85
+      decaySpeed: 2.0
+    - type: LightDetection
+      onLightLevel: 0.8
+    - type: LightDetectionDamage
+      takeDamageOnLight: true
+      healOnShadows: true
+    - type: LightAvoidance
+      fearRadius: 2.0
+      minFearedLightEnergy: 0.5

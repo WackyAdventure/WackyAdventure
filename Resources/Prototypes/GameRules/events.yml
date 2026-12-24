@@ -211,6 +211,7 @@
     - id: VoxRaidersMidround # Goobstation - New Midrounds
     - id: TunnelClownMidround # Goobstation
     #- id: WraithMidround # Goobstation - Wraith
+    - id: LocustSpawn
     #TODO when midrounds are "reviewed" by the chudmins add them back
 
 - type: entity

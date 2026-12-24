@@ -3,18 +3,13 @@
   id: MobTumper
   name: Саранча
   description: Вам очень страшно... БЕГИТЕ!
-  suffix: DO NOT MAP
-  categories: [ DoNotMap ]
   components:
-#  - type: Bloodstream
-#    bloodMaxVolume: 1984
-#    bleedReductionAmount: 5
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTypeTrigger
         damageType: Blunt
-        damage: 10000 # no gibbing at 400
+        damage: 500
       behaviors:
       - !type:GibBehavior
   - type: NpcFactionMember
@@ -29,7 +24,8 @@
     drawdepth: Mobs
     sprite: _WackyAdventure/Mobs/Demons/tumper.rsi
     noRot: true
-    scale: 0.75,0.75
+    scale: 0.9,0.9
+#    visible: false
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: tumper
@@ -51,20 +47,12 @@
           radius: 0.40
         density: 100
         mask:
-        - FlyingMobMask
+        - MobMask
         layer:
-        - FlyingMobLayer
-  - type: MobState
-    allowedStates:
-      - Alive
-      - Dead
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      10000: Dead
+        - MobLayer
   - type: SlowOnDamage
     speedModifierThresholds:
-      15: 0.75 # it's an unstoppable flesh abomination
+      10: 0.75 
   - type: Damageable
     damageContainer: FlimsyMetallic
   - type: MeleeWeapon
@@ -75,30 +63,11 @@
     attackRate: 0.8
     damage:
       types:
-       Piercing: 20
-       Structural: 10
+       Piercing: 0
+       Structural: 100
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
     animation: WeaponArcFist
-  - type: Devourer
-    foodPreferenceWhitelist:
-      components:
-      - HumanoidAppearance
-    stomachStorageWhitelist:
-      components:
-      - MobState
-    chemical: Ichor
-    healRate: 50.0
-    whitelist:
-      components:
-      - MobState
-      - Door
-      tags:
-      - Wall
-  - type: Tag
-    tags:
-    - CannotSuicide
-    - DoorBumpOpener
   - type: Examiner
   - type: Pullable
   - type: FootstepModifier
@@ -109,8 +78,69 @@
       types: {}
   - type: Temperature
     damageCap: 0 # immune to temperature damage
-  - type: Puller
-    needsHands: false
+  - type: MindContainer
+  - type: Actions
+  - type: LocustHeartEater
+  - type: Speech
+    speechVerb: LargeMob
+  - type: MeleeChemicalInjector
+    transferAmount: 5
+    solution: Paralizator
+
+- type: entity
+  id: MobLocustShadow
+  name: тень
+  description: Невидимый электромагнитный сигнал, ищущий носитель.
+  components:
+  - type: Transform
+  - type: MetaData
+  - type: Sprite
+    drawdepth: Ghosts
+    sprite: _WackyAdventure/Mobs/VHS/tumper.rsi
+    state: tumper
+#    visible: false
+  - type: Visibility
+    layer: 2
+  - type: LocustPossess
+    entity: MobTumper
+    possessDelay: 60
+    spawnOffset: 0.7
+  - type: Actions
+  - type: MindContainer
+  - type: Physics
+    bodyType: KinematicController
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 5
+    weightlessModifier: 1.5
+  - type: InputMover
+  - type: MobMover
+  - type: MobState
+    allowedStates: [ Alive ]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        density: 50
+        mask: []
+        layer:
+        - FlyingMobLayer
+  - type: Eye
+    drawFov: false
+  - type: ContentEye
+  - type: Targeting
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Саранча
+    description: Вы — аномальная сущность. Найдите включённую консоль, вселитесь в неё и вырвитесь на станцию для охоты.
+    rules: Вы соло антагонист, вы можете говорить с членами экипажа в личных целях. Вылезайте из консолей и поглощайте сердца изолированных жертв.
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent: MobTumper
@@ -339,3 +369,20 @@
   - type: Sprite
     sprite: _WackyAdventure/Mobs/Demons/mattressfolk.rsi
     state: bedMattressfolk
+
+- type: entity
+  parent: MobLivingCurse
+  id: ShadowMonster
+  name: теневой уёбок
+  description: Самый настоящий теневой уёбок
+  components:
+  - type: LightDetection
+    onLightLevel: 6
+  - type: LightDetectionDamage
+    resistanceModifier: 1
+    detectionValueRegeneration: 2
+    damageToDeal:
+      types:
+         Holy: 5
+  - type: PointLight
+    energy: 0

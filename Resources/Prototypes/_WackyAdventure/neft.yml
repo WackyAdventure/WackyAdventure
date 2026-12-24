@@ -1,0 +1,354 @@
+- type: reagent
+  id: UniversalPolymer
+  name: универсальный полимер
+  group: Reagents
+  desc: Вязкая синтетическая основа, полученная путём крекинга сырой нефти. Используется для формовки пластика и синтеза топлива.
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5c7a99"
+
+- type: entity
+  id: LiquidPipeBase
+  abstract: true
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    color: "#38a3a5"
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Longitudinal
+        volume: 50
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: LiquidPipeBase
+  id: LiquidPipeStraight
+  name: жидкостная труба (прямая)
+  description: Герметичный трубопровод для перекачки нефти и жидких полимеров.
+  components:
+  - type: Sprite
+    state: pipeStraight
+
+- type: entity
+  parent: LiquidPipeBase
+  id: LiquidPipeFourway
+  name: жидкостная труба (крестовина)
+  description: Четырёхсторонний разветвитель жидкостных труб.
+  components:
+  - type: Sprite
+    state: pipeFourway
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        volume: 50
+
+- type: entity
+  id: OilDeposit
+  name: месторождение нефти
+  description: Подземный карман с сырой нефтью. Сюда можно установить буровую вышку.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Piping/Atmospherics/vent.rsi
+    state: vent_off
+    color: "#281e15"
+  - type: OilDeposit
+    reagentId: Oil1
+    amount: 15000
+
+- type: entity
+  parent: BaseItem
+  id: OilDrillKit
+  name: набор для бурения скважины
+  description: Компактный буровой модуль. Используйте на месторождении нефти, чтобы развернуть вышку.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/toolbox.rsi
+    state: blue
+  - type: OilDrillKit
+    pumpjackPrototype: StructureOilPumpjack
+    deployDelay: 3
+
+- type: entity
+  id: StructureOilPumpjack
+  name: нефтяная вышка
+  description: Качает сырую нефть из месторождения в подключённую жидкостную трубу при наличии питания.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  # - type: Physics
+  #   bodyType: Static
+  # - type: Fixtures
+  #   fixtures:
+  #     fix1:
+  #       shape:
+  #         !type:PhysShapeAabb
+  #         bounds: "-0.45,-0.45,0.45,0.45"
+  #       density: 200
+  #       mask:
+  #       - MachineMask
+  #       layer:
+  #       - MachineLayer
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Machines/server.rsi
+    state: server
+    color: "#4a3b2c"
+  - type: ExtensionCableReceiver
+    connectable: true
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: NodeContainer
+    nodes:
+      apc:
+        !type:CableDeviceNode
+        nodeGroupID: Apc
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        volume: 100
+  - type: OilPumpjack
+    outputNodeName: pipe
+    pumpRate: 15
+
+- type: entity
+  id: RefineryModule
+  name: модуль НПЗ
+  description: Модуль многоблочного нефтеперерабатывающего завода. Соедините минимум 4 блока рядом. Используйте отвёртку, чтобы назначить вход нефти или выход полимера.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  # - type: Physics
+  #   bodyType: Static
+  # - type: Fixtures
+  #   fixtures:
+  #     fix1:
+  #       shape:
+  #         !type:PhysShapeAabb
+  #         bounds: "-0.45,-0.45,0.45,0.45"
+  #       density: 200
+  #       mask:
+  #       - MachineMask
+  #       layer:
+  #       - MachineLayer
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Machines/server.rsi
+    state: server
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        connectionsEnabled: false
+        volume: 100
+  - type: RefineryModule
+    pipeNodeName: pipe
+    minClusterSize: 4
+    processRatePerBlock: 5
+    inputReagent: Oil1
+    outputReagent: UniversalPolymer
+
+- type: entity
+  id: PolymerFuelConverter
+  name: крекинг-конвертер топлива (1x1)
+  description: Проходной модуль принимает жидкий полимер с юга (вход) и выдаёт сварочное топливо на север (выход).
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  # - type: Physics
+  #   bodyType: Static
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Piping/Atmospherics/pump.rsi
+    state: pumpOff
+    color: "#e07a5f"
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: NodeContainer
+    nodes:
+      inlet:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: South
+        volume: 50
+      outlet:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: North
+        volume: 50
+  - type: PolymerFluidConverter
+    inletNodeName: inlet
+    outletNodeName: outlet
+    inputReagent: UniversalPolymer
+    outputReagent: WeldingFuel
+    processRate: 10
+    conversionRatio: 1.5
+
+- type: entity
+  id: PolymerSheetExtruder
+  name: экструдер пластика (1x1)
+  description: Проходной модуль принимает жидкий полимер из трубы и формует листы твёрдого пластика.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  # - type: Physics
+  #   bodyType: Static
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Machines/recycler.rsi
+    state: grinder-o0
+    color: "#81b29a"
+  - type: ApcPowerReceiver
+    powerLoad: 600
+  - type: NodeContainer
+    nodes:
+      inlet:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        volume: 50
+  - type: PolymerSheetExtruder
+    inletNodeName: inlet
+    inputReagent: UniversalPolymer
+    reagentPerSheet: 10
+    processRate: 10
+    sheetPrototype: SheetPlastic1
+
+- type: entity
+  parent: LiquidPipeBase
+  id: LiquidPipeCorner
+  name: жидкостная труба (угол)
+  description: Угловой поворот герметичного трубопровода. Поворачивается на R.
+  components:
+  - type: Sprite
+    state: pipeCorner
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: SouthEast
+        volume: 50
+
+- type: entity
+  parent: LiquidPipeBase
+  id: LiquidPipeTJunction
+  name: жидкостная труба (тройник)
+  description: Т-образный разветвитель жидкостных труб. Поворачивается на R.
+  components:
+  - type: Sprite
+    state: pipeTJunction
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: TSouth
+        volume: 50
+
+- type: entity
+  id: LiquidInletPort
+  name: жидкостная воронка (ввод в трубу)
+  description: Ручной порт приёма. Залейте сюда любую жидкость из канистры или мензурки, чтобы подать её в трубопровод.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Piping/Atmospherics/miners.rsi
+    state: scrubber
+    color: "#38a3a5"
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 100
+  - type: RefillableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        volume: 50
+  - type: LiquidTankPort
+    nodeName: pipe
+    solutionName: tank
+    mode: Push
+    transferRate: 25
+
+- type: entity
+  id: LiquidOutletPort
+  name: жидкостный кран (слив из трубы)
+  description: Ручной порт отбора. Выкачивает жидкость из трубопровода в свой резервуар, откуда её можно набрать в ёмкости.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Structures/Piping/Atmospherics/outlet.rsi
+    state: outlet
+    color: "#e07a5f"
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 100
+  - type: DrainableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:LiquidPipeNode
+        nodeGroupID: LiquidPipe
+        pipeDirection: Fourway
+        volume: 50
+  - type: LiquidTankPort
+    nodeName: pipe
+    solutionName: tank
+    mode: Pull
+    transferRate: 25

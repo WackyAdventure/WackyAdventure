@@ -191,8 +191,8 @@
     - state: primed
       map: ["enum.TriggerVisualLayers.Base"]
   - type: ScatteringGrenade
-    fillPrototype: BulletFoam
-    capacity: 30
+    fillPrototype: AnomalousParticleOmegaStrong
+    capacity: 50
     velocity: 30
   - type: TimerTrigger
     beepSound:

@@ -54,5 +54,5 @@
   parent: BaseCartridgeHeavyRifle
   components:
   - type: CartridgeAmmo
-    proto: BulletMinigun
+    proto: AnomalyElectricityBuffed
     deleteOnSpawn: true
