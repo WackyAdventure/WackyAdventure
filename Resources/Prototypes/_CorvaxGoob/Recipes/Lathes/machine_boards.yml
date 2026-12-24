@@ -1,0 +1,10 @@
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe ]
+  id: NuclearCentrifugeMachineCircuitboard
+  result: NuclearCentrifugeMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory ]
+  id: LatheDecorativesFlatpackerCircuitboard
+  icon: { sprite:  _CorvaxGoob/Structures/Machines/flatpacker_old.rsi, state: base }
+  result: LatheDecorativesFlatpackerCircuitboard

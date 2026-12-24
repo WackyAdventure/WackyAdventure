@@ -1,9 +1,5 @@
-// SPDX-FileCopyrightText: 2025 BeBright <98597725+be1bright@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.StationRecords;
 using Content.Shared.Access.Components;
 using Content.Shared.CriminalRecords;
 using Content.Shared.IdentityManagement;
@@ -97,7 +93,7 @@ public sealed partial class CriminalRecordsConsoleSystem
         if (!CheckSelected(ent, msg.Actor, out var mob, out var key))
             return;
 
-        if (!_records.TryGetRecord<CriminalRecord>(key.Value, out var record) || record.Status == msg.Status)
+        if (!_records.TryGetRecord<CriminalRecord>(key.Value, out var record)) // CorvaxGoob
             return;
 
         string? reason = null;
@@ -128,6 +124,11 @@ public sealed partial class CriminalRecordsConsoleSystem
             officer = tryGetIdentityShortInfoEvent.Title;
 
         _criminalRecords.TryChangeStatus(key.Value, msg.Status, msg.Reason, officer);
+
+        // CorvaxGoob-SecurityFeatures : Записывается любое изменение статуса
+        _criminalRecords.TryAddHistory(key.Value, Loc.GetString($"criminal-records-console-history",
+            ("status", Loc.GetString($"criminal-records-status-wanted")),
+            ("reason", reason ?? Loc.GetString($"criminal-records-console-unspecified"))), officer, status: msg.Status);
 
         (string, object)[] args;
         if (reason != null)
@@ -177,6 +178,62 @@ public sealed partial class CriminalRecordsConsoleSystem
         };
         _radio.SendRadioMessage(msg.Actor, Loc.GetString($"criminal-records-console-{statusString}", args),
             ent.Comp.SecurityChannel, ent);
+
+        UpdateUserInterface(ent);
+    }
+
+    // CorvaxGoob-SecurityFeatures
+    private void OnChangeDetainedStatus(Entity<IdExaminableComponent> ent, ref CriminalRecordChangeDetainedStatus msg)
+    {
+        if (!CheckSelected(ent, msg.Actor, out var mob, out var key))
+            return;
+
+        if (!_records.TryGetRecord<CriminalRecord>(key.Value, out var record))
+            return;
+
+        string? articles = null;
+
+        if (msg.Articles != null)
+        {
+            articles = msg.Articles.Trim();
+            if (articles.Length < 1 || articles.Length > ent.Comp.MaxStringLength)
+                return;
+        }
+
+        var oldStatus = record.Status;
+
+        var name = _records.RecordName(key.Value);
+        GetOfficer(mob.Value, out var officer);
+
+        // CorvaxGoob-SecurityFeatures-Start
+        var history = Loc.GetString("criminal-records-console-detained-record", ("articles", articles ?? Loc.GetString("criminal-records-console-unspecified")), ("duration", msg.Duration?.ToString() ?? Loc.GetString("criminal-records-console-unspecified")));
+        _criminalRecords.TryAddHistory(key.Value, history, officer, articles, msg.Duration, SecurityStatus.Detained);
+        // CorvaxGoob-SecurityFeatures-End
+
+        // will probably never fail given the checks above
+        name = _records.RecordName(key.Value);
+        officer = Loc.GetString("criminal-records-console-unknown-officer");
+        var jobName = "Unknown";
+
+        _records.TryGetRecord<GeneralStationRecord>(key.Value, out var entry);
+        if (entry != null)
+            jobName = entry.JobTitle;
+
+        var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(null, mob.Value);
+        RaiseLocalEvent(tryGetIdentityShortInfoEvent);
+        if (tryGetIdentityShortInfoEvent.Title != null)
+            officer = tryGetIdentityShortInfoEvent.Title;
+
+        _criminalRecords.TryChangeStatus(key.Value, SecurityStatus.Detained, msg.Articles, officer);
+
+        (string, object)[] args;
+        if (articles != null)
+            args = new (string, object)[] { ("name", name), ("officer", officer), ("reason", articles), ("job", jobName) };
+        else
+            args = new (string, object)[] { ("name", name), ("officer", officer), ("job", jobName) };
+
+        _radio.SendRadioMessage(msg.Actor, Loc.GetString($"criminal-records-console-detained", args),
+            ent.Comp.SecurityChannel, msg.Actor);
 
         UpdateUserInterface(ent);
     }

@@ -1,23 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 Kevin Zheng <kevinz5000@gmail.com>
-// SPDX-FileCopyrightText: 2023 Hannah Giovanna Dawson <karakkaraz@gmail.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers@gmail.com>
-// SPDX-FileCopyrightText: 2023 Rane <60792108+Elijahrane@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Vasilis <vasilis@pikachu.systems>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Winkarst <74284083+Winkarst-cpu@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -29,7 +9,11 @@ using Content.Server.Power.Components;
 using Content.Server.Stack;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Construction;
+using Content.Shared.Construction.Components;
 using Content.Shared.Database;
+using Content.Shared.Interaction;
+using Content.Shared.Lathe;
+using Content.Shared.Materials.OreSilo;
 using JetBrains.Annotations;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -50,6 +34,8 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly StackSystem _stackSystem = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly TagSystem _tag = default!; // Goobstation Change
 
     private static readonly ProtoId<TagPrototype> OreTag = "Ore"; // Goobstation Change
@@ -77,22 +63,50 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
         if (args.SenderSession.AttachedEntity is not { } player)
             return;
 
-        var uid = GetEntity(msg.Entity);
-
-        if (!TryComp<MaterialStorageComponent>(uid, out var component))
+        if (!TryGetEntity(msg.Entity, out var uid) || uid == null)
             return;
 
-        if (!Exists(uid))
+        if (!TryComp<MaterialStorageComponent>(uid.Value, out var component))
             return;
 
         // CorvaxGoob-GhostUIViewing : Сын щиткода. Ограничение на проверки взаимодействия гостов стоит зачастую на BUI, а тут разраб пошёл другим путём из-за чего проверка не работает
         if (!_actionBlocker.CanComplexInteract(player))
             return;
 
-        if (!_actionBlocker.CanInteract(player, uid))
+        if (!_actionBlocker.CanInteract(player, uid.Value))
             return;
 
+        Enum? uiKey = null;
+
+        if (_ui.IsUiOpen(uid.Value, LatheUiKey.Key, player))
+            uiKey = LatheUiKey.Key;
+        else if (_ui.IsUiOpen(uid.Value, OreSiloUiKey.Key, player))
+            uiKey = OreSiloUiKey.Key;
+        else if (_ui.IsUiOpen(uid.Value, FlatpackCreatorUIKey.Key, player))
+            uiKey = FlatpackCreatorUIKey.Key;
+
+        if (uiKey == null)
+            return;
+
+        var uiRange = _ui.GetUiRange(uid.Value, uiKey);
+
+        if (uiRange > 0)
+        {
+            if (!_interactionSystem.InRangeAndAccessible(player, uid.Value, uiRange)
+                && !HasComp<IgnoreUIRangeComponent>(player))
+            {
+                return;
+            }
+        }
+        else if (!_interactionSystem.IsAccessible(player, uid.Value))
+        {
+            return;
+        }
+
         if (!component.CanEjectStoredMaterials || !_prototypeManager.TryIndex<MaterialPrototype>(msg.Material, out var material))
+            return;
+
+        if (msg.SheetsToExtract <= 0)
             return;
 
         var volume = 0;
@@ -111,23 +125,23 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
             // Goobstation Change End
 
             var volumePerSheet = composition.MaterialComposition.FirstOrDefault(kvp => kvp.Key == msg.Material).Value;
-            var sheetsToExtract = Math.Min(msg.SheetsToExtract, _stackSystem.GetMaxCount(material.StackEntity));
+            var sheetsToExtract = Math.Min(msg.SheetsToExtract, _stackSystem.GetMaxCount(material.StackEntity.Value));
 
             volume = sheetsToExtract * volumePerSheet;
         }
 
-        if (volume <= 0 || !TryChangeMaterialAmount(uid, msg.Material, -volume))
+        if (volume <= 0 || !TryChangeMaterialAmount(uid.Value, msg.Material, -volume))
             return;
 
         // Frontier
         // If we made it this far, turn off the magnet before spawning materials
-        if (TryComp<MaterialStorageMagnetPickupComponent>(uid, out var magnet))
+        if (TryComp<MaterialStorageMagnetPickupComponent>(uid.Value, out var magnet))
         {
             magnet.MagnetEnabled = false;
         }
         // end Frontier
 
-        var mats = SpawnMultipleFromMaterial(volume, material, Transform(uid).Coordinates, out _);
+        var mats = SpawnMultipleFromMaterial(volume, material, Transform(uid.Value).Coordinates, out _);
         foreach (var mat in mats.Where(mat => !TerminatingOrDeleted(mat)))
         {
             _stackSystem.TryMergeToContacts(mat);
@@ -148,15 +162,19 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
         if (!base.TryInsertMaterialEntity(user, toInsert, receiver, storage, material, composition))
             return false;
         _audio.PlayPvs(storage.InsertingSound, receiver);
-        if (user != receiver) // Goobstation - for automation to not spam popups
-            _popup.PopupEntity(Loc.GetString("machine-insert-item", ("user", user), ("machine", receiver),
-                ("item", toInsert)), receiver);
+        if (user != receiver) // Goobstation - add check to make sure automation doesnt spam popups
+            _popup.PopupEntity(Loc.GetString("machine-insert-item",
+                    ("user", user),
+                    ("machine", receiver),
+                    ("item", toInsert)),
+                receiver);
         QueueDel(toInsert);
 
         // Logging
         TryComp<StackComponent>(toInsert, out var stack);
         var count = stack?.Count ?? 1;
-        _adminLogger.Add(LogType.Action, LogImpact.Low,
+        _adminLogger.Add(LogType.Action,
+            LogImpact.Low,
             $"{ToPrettyString(user):player} inserted {count} {ToPrettyString(toInsert):inserted} into {ToPrettyString(receiver):receiver}");
         return true;
     }
@@ -226,7 +244,7 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
         if (amountToSpawn == 0)
             return new List<EntityUid>();
 
-        return _stackSystem.SpawnMultiple(materialProto.StackEntity, amountToSpawn, coordinates);
+        return _stackSystem.SpawnMultipleAtPosition(materialProto.StackEntity.Value, amountToSpawn, coordinates);
     }
 
     /// <summary>

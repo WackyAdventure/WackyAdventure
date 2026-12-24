@@ -1,9 +1,3 @@
-// SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Input;
@@ -40,9 +34,9 @@ namespace Content.Client.Shuttles.Systems
             _input.Contexts.Remove("shuttle");
         }
 
-        protected override void HandlePilotShutdown(EntityUid uid, PilotComponent component, ComponentShutdown args)
+        protected override void HandlePilotShutdown(EntityUid uid, PilotComponent component, ref ComponentShutdown args)
         {
-            base.HandlePilotShutdown(uid, component, args);
+            base.HandlePilotShutdown(uid, component, ref args);
             if (_playerManager.LocalEntity != uid) return;
 
             _input.Contexts.SetActiveContext("human");

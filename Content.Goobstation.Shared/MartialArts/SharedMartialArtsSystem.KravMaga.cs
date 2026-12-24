@@ -1,17 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Armok <155400926+ARMOKS@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Lincoln McQueen <lincoln.mcqueen@gmail.com>
-// SPDX-FileCopyrightText: 2025 Marcus F <marcus2008stoke@gmail.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-// SPDX-FileCopyrightText: 2025 thebiggestbruh <199992874+thebiggestbruh@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 thebiggestbruh <marcus2008stoke@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.MartialArts;
@@ -76,7 +62,7 @@ public abstract partial class SharedMartialArtsSystem
                 comp.SilencedTime = _timing.CurTime + TimeSpan.FromSeconds(moveComp.EffectTime);
                 break;
             case KravMagaMoves.LungPunch:
-                _stamina.TakeStaminaDamage(hitEntity, moveComp.StaminaDamage, applyResistances: true);
+                _stamina.TakeStaminaDamage(hitEntity, moveComp.StaminaDamage);
                 var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(hitEntity);
                 blockedBreathingComponent.BlockedTime = _timing.CurTime + TimeSpan.FromSeconds(moveComp.EffectTime);
                 break;
@@ -110,6 +96,17 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnMapInit(Entity<KravMagaComponent> ent, ref MapInitEvent args)
     {
+        // CorvaxGoob start
+        if (TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge) && knowledge.MartialArtsForm == MartialArtsForms.CorporateJudo)
+        {
+            RestoreCorporateJudoDamage(ent, knowledge);
+            ent.Comp.HadCorporateJudoSuppressed = true;
+
+            RemComp<MartialArtsKnowledgeComponent>(ent);
+            RemComp<CanPerformComboComponent>(ent);
+        }
+        // CorvaxGoob end
+
         if (HasComp<MartialArtsKnowledgeComponent>(ent) || HasComp<ChangelingComponent>(ent))
             return;
 
@@ -127,5 +124,30 @@ public abstract partial class SharedMartialArtsSystem
         {
             _actions.RemoveAction(action);
         }
+
+        // CorvaxGoob start
+        if (!ent.Comp.HadCorporateJudoSuppressed)
+            return;
+
+        ent.Comp.HadCorporateJudoSuppressed = false;
+
+        if (!_netManager.IsServer || TerminatingOrDeleted(ent))
+            return;
+
+        if (HasComp<ChangelingComponent>(ent) || HasComp<CanPerformComboComponent>(ent) || HasComp<MartialArtsKnowledgeComponent>(ent))
+            return;
+
+        if (_inventory.TryGetContainerSlotEnumerator(ent.Owner, out var slotEnumerator))
+        {
+            while (slotEnumerator.MoveNext(out var slot))
+            {
+                if (slot.ContainedEntity is { } item && TryComp<GrantCorporateJudoComponent>(item, out var grantComp))
+                {
+                    GrantMartialArt(grantComp, ent);
+                    break;
+                }
+            }
+        }
+        // CorvaxGoob end
     }
 }

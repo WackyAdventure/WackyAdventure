@@ -1,13 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Polymorph;
@@ -35,6 +25,8 @@ using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
+using Robust.Shared.Timing; // Goob edit
+using Content.Goobstation.Common.Carrying; // Goob
 using System.Numerics;
 using Content.Shared._EinsteinEngines.Contests;
 using Content.Shared.Hands.EntitySystems;
@@ -58,6 +50,7 @@ public sealed class CarryingSystem : EntitySystem
     [Dependency] private readonly SharedVirtualItemSystem  _virtualItem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly ContestsSystem _contests = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -165,6 +158,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnParentChanged(Entity<CarryingComponent> ent, ref EntParentChangedMessage args)
     {
+        // Goob edit: the server already networks the drop, and Carried may not be resolvable on the client yet.
+        if (_timing.ApplyingState)
+            return;
         var xform = Transform(ent);
         if (xform.MapUid != args.OldMapId)
             return;
@@ -173,16 +169,25 @@ public sealed class CarryingSystem : EntitySystem
         if (xform.ParentUid == xform.GridUid)
             return;
 
+        if (!ent.Comp.Carried.IsValid()) // CorvaxGoob fix
+            return;
+
         DropCarried(ent, ent.Comp.Carried);
     }
 
     private void OnMobStateChanged(Entity<CarryingComponent> ent, ref MobStateChangedEvent args)
     {
+        // Goob edit: this fires from DamageableHandleState while applying server state, where Carried can be
+        // EntityUid.Invalid (not in PVS). The server networks the drop itself.
+        if (_timing.ApplyingState || !ent.Comp.Carried.IsValid()) // CorvaxGoob fix
+            return;
         DropCarried(ent, ent.Comp.Carried);
     }
 
     private void OnBeforePolymorphed(Entity<CarryingComponent> ent, ref BeforePolymorphedEvent args)
     {
+        if (!ent.Comp.Carried.IsValid()) // CorvaxGoob fix
+            return;
         if (HasComp<MindContainerComponent>(ent.Comp.Carried))
             DropCarried(ent, ent.Comp.Carried);
     }
@@ -327,6 +332,8 @@ public sealed class CarryingSystem : EntitySystem
     public void DropCarried(EntityUid carrier, EntityUid carried)
     {
         Drop(carried);
+        if (!carrier.IsValid())// CorvaxGoob fix 
+            return;
         RemComp<CarryingComponent>(carrier); // get rid of this first so we don't recursively fire that event
         RemComp<CarryingSlowdownComponent>(carrier);
         _virtualItem.DeleteInHandsMatching(carrier, carried);
@@ -335,6 +342,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void Drop(EntityUid carried)
     {
+        // Goob edit: carried can be invalid/deleted (e.g. out of PVS on the client), nothing to drop then.
+        if (TerminatingOrDeleted(carried))
+            return;
         RemComp<BeingCarriedComponent>(carried);
         if (!HasComp<LegsParalyzedComponent>(carried)) // CorvaxGoob edit
             RemComp<KnockedDownComponent>(carried);
@@ -378,11 +388,19 @@ public sealed class CarryingSystem : EntitySystem
         var mod = _contests.MassContest(carried, carrier);
         length *= mod;
 
+        var ev = new ModifyCarryDurationEvent(carried); // Goob
+        RaiseLocalEvent(carrier, ref ev); // Goob
+        length *= ev.Multiplier; // Goob
+
         return length;
     }
 
     private void OnDelete(Entity<BeingCarriedComponent> ent, ref EntityTerminatingEvent args)
-        => DropCarried(ent.Comp.Carrier, ent.Owner);
+    {
+        if (!ent.Comp.Carrier.IsValid()) // CorvaxGoob fix
+            return;
+        DropCarried(ent.Comp.Carrier, ent.Owner);
+    }
 
     public override void Update(float frameTime)
     {

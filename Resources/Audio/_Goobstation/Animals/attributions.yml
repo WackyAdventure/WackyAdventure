@@ -1,10 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - files: ["skibidi.wav"]
@@ -26,3 +19,13 @@
   license: "CC-BY-SA-3.0"
   copyright: "stolen from unknown source by loltart, converted to mono by @deltanedas (github)"
   source: "https://goida.zip/unknown"
+
+- files: ["amusingduck.ogg"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from Goonstation 13"
+  source: "https://github.com/goonstation/goonstation/blob/94bc47423e31578390517ce1b2ad485db2a37d00/sound/misc/amusingduck.ogg"
+
+- files: ["children_yay_sound.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by Scott Cawthon, Modified by Joe The Sound Effect Maker (Youtube)"
+  source: "https://youtu.be/5gsp7eNmT-c?is=Bk4673RzDzi5VrIQ"

@@ -1,16 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Ilya246 <ilyukarno@gmail.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 starch <starchpersonal@gmail.com>
-# SPDX-FileCopyrightText: 2024 yglop <95057024+yglop@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aineias1 <142914808+Aineias1@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Armok <155400926+ARMOKS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 ghost-role-information-nukie-reinforcement-name = Nuclear Operative
 ghost-role-information-nukie-reinforcement-description = The nuclear operatives need reinforcements. You, a reserve agent, will help them.
 ghost-role-information-nukie-reinforcement-rules = You are a [color=red][bold]Team Antagonist[/bold][/color] with the nuclear operatives who summoned you.
@@ -24,7 +11,7 @@ ghost-role-information-skibidi-toilet-description = Unalive people with your ski
 ghost-role-information-skibidi-toilet-rules = You are a [color=red][bold]Antagonist[/bold][/color] with the objective of unaliving as many ohioans as you can.
 
 ghost-role-information-Hecu-name = HECU Operative
-ghost-role-information-Hecu-description = Central Command needs something done.
+ghost-role-information-Hecu-description = Follow any and all orders provided to you by [color=yellow][bold]Central Command[/bold][/color]. Otherwise, cooperate with Security to resolve the station's issues.
 ghost-role-information-Hecu-rules = You are required to obey orders given by your superior, you are effectively their [color=#6495ed][bold]Familiar[/bold][/color].
 
 ghost-role-information-lootbug-name = LootBug
@@ -35,6 +22,9 @@ ghost-role-information-homunculus-description = Obey the one who has created you
 
 ghost-role-information-fillbot-name = fillbot
 ghost-role-information-fillbot-description = Serve the one who has created you, if there are nowhere to be found, do as you will.
+
+ghost-role-information-annoying-duckbot-name = Annoying Duck
+ghost-role-information-annoying-duckbot-description = You are a real duck. You are happy. Quack at everyone. Annoy everyone.
 
 ghost-role-information-huborg-name = Urist McBorg
 ghost-role-information-huborg-description = You are a disgusting abomination of a cyborg.
@@ -196,7 +186,7 @@ ghost-role-information-santa-name = Santa Claus
 ghost-role-information-santa-description = Spread christmas cheer around the station!
 
 ghost-role-information-slasher-token = The Slasher (Token)
- 
+
 ghost-role-information-sentientanimal-rules = You are a [color={role-type-sentient-animal-color}][bold]{role-type-sentient-animal-name}[/bold][/color]. You are a neutral animal who may act in self defense but otherwise not seek to harm crew.
                                               You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
                                               You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc, however you are not knowledgeable in advanced roles.

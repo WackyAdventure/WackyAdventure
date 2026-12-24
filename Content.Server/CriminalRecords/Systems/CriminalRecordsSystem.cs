@@ -1,11 +1,6 @@
-// SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2024 ilya.mikheev.coder <imc-ext+github@ilyamikcoder.com>
-// SPDX-FileCopyrightText: 2024 Эдуард <36124833+Ertanic@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.CartridgeLoader;
 using Content.Server.CartridgeLoader.Cartridges;
@@ -61,8 +56,7 @@ public sealed class CriminalRecordsSystem : SharedCriminalRecordsSystem
     public bool TryChangeStatus(StationRecordKey key, SecurityStatus status, string? reason, string? initiatorName = null)
     {
         // don't do anything if its the same status
-        if (!_records.TryGetRecord<CriminalRecord>(key, out var record)
-            || status == record.Status)
+        if (!_records.TryGetRecord<CriminalRecord>(key, out var record)) // CorvaxGoob
             return false;
 
         OverwriteStatus(key, record, status, reason, initiatorName);
@@ -117,9 +111,9 @@ public sealed class CriminalRecordsSystem : SharedCriminalRecordsSystem
     /// <summary>
     /// Creates and tries to add a history entry using the current time.
     /// </summary>
-    public bool TryAddHistory(StationRecordKey key, string line, string? initiatorName = null)
+    public bool TryAddHistory(StationRecordKey key, string line, string? initiatorName = null, string? articles = null, int? duration = null, SecurityStatus? status = null) // CorvaxGoob-SecurityFeatures
     {
-        var entry = new CrimeHistory(_ticker.RoundDuration(), line, initiatorName);
+        var entry = new CrimeHistory(_ticker.RoundDuration(), line, initiatorName, articles, duration, status); // CorvaxGoob-SecurityFeatures
         return TryAddHistory(key, entry);
     }
 
@@ -147,6 +141,23 @@ public sealed class CriminalRecordsSystem : SharedCriminalRecordsSystem
 
         return true;
     }
+
+    // CorvaxGoob-SecurityFeatures
+    public bool TryGetHistory(StationRecordKey key, uint index, [NotNullWhen(true)] out CrimeHistory? crimeHistory)
+    {
+        crimeHistory = null;
+
+        if (!_records.TryGetRecord<CriminalRecord>(key, out var record))
+            return false;
+
+        if (index >= record.History.Count)
+            return false;
+
+        crimeHistory = record.History[(int)index];
+
+        return true;
+    }
+
 
     private void OnRecordChanged(Entity<WantedListCartridgeComponent> ent, ref CriminalRecordChangedEvent args) =>
         StateChanged(ent);

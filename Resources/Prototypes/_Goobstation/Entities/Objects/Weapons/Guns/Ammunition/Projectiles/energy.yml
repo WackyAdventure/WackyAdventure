@@ -1,18 +1,6 @@
-# SPDX-FileCopyrightText: 2024 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Icepick <122653407+Icepicked@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot02@gmail.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot20@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: entity 
+- type: entity
   name: Rifle energy bolt #yes it X-01 projectile modified for rifle usage-Creatorbot
   id: RifleBulletEnergyGunLethal
   parent: BaseBullet
@@ -46,11 +34,12 @@
     impactEffect: BulletImpactEffectRedDisabler
     damage:
       types:
-        Heat: 17 
+        Heat: 25
+        armorPenetration: 0.3
     soundHit:
       collection: MeatLaserImpact
 
-- type: entity 
+- type: entity
   name: Rifle ion bolt
   id: RifleBulletEnergyGunIon
   parent: BaseBullet
@@ -90,7 +79,7 @@
     soundHit:
       collection: MeatLaserImpact
 
-- type: entity 
+- type: entity
   name: Rifle disabler bolt
   id: RifleBulletEnergyGunDisabler
   parent: BaseBullet
@@ -121,7 +110,7 @@
         mask:
         - Opaque
   - type: StaminaDamageOnCollide
-    damage: 20
+    damage: 25
   - type: Projectile
     impactEffect: BulletImpactEffectBlueDisabler
     damage:
@@ -130,7 +119,7 @@
     soundHit:
       collection: MeatLaserImpact
 
-- type: entity 
+- type: entity
   name: ashified energy bolt #oh dear me
   suffix: DEBUG
   id: RifleBulletEnergyGunAsh
@@ -165,14 +154,14 @@
     impactEffect: BulletImpactEffectRedDisabler
     damage:
       types:
-        Heat: 99999 
+        Heat: 99999
     soundHit:
       collection: MeatLaserImpact
 
-- type: entity 
-  name: overcharge rifle energy bolt #nukie killer projectile part uh i lost count
+- type: entity
+  name: overcharge rifle energy bolt # stronger vs unarmored
   id: RifleBulletEnergyGunOverchargeLethal
-  parent: BaseBulletIncendiary
+  parent: BaseBullet
   categories: [ HideSpawnMenu ]
   components:
   - type: Reflective
@@ -204,6 +193,7 @@
     impactEffect: BulletImpactEffectRedDisabler
     damage:
       types:
-        Heat: 25
+        Heat: 30
+      armorPenetration: -0.2
     soundHit:
       collection: MeatLaserImpact

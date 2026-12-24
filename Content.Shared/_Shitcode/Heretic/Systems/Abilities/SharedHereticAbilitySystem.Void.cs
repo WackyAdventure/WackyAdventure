@@ -61,7 +61,7 @@ public abstract partial class SharedHereticAbilitySystem
         {
             if (condition)
                 Voidcurse.DoCurse(pookie, 2);
-            _dmg.TryChangeDamage(pookie,
+            _dmg.TryChangeDamage(pookie.Owner,
                 args.Damage * _body.GetVitalBodyPartRatio(pookie),
                 true,
                 origin: ent,
@@ -88,15 +88,14 @@ public abstract partial class SharedHereticAbilitySystem
         var pookies = GetNearbyPeople(ent, args.Radius, path);
         foreach (var pookie in pookies)
         {
-            _dmg.TryChangeDamage(pookie,
+            _dmg.TryChangeDamage(pookie.Owner,
                 args.Damage * _body.GetVitalBodyPartRatio(pookie),
                 true,
                 origin: ent,
                 targetPart: TargetBodyPart.All,
                 canMiss: false);
 
-            _stun.TryUpdateStunDuration(pookie, args.StunTime);
-            _stun.TryKnockdown(pookie.Owner, args.KnockDownTime, true);
+            _stun.TryKnockdown(pookie.Owner, args.KnockDownTime, true, drop: false);
 
             if (condition)
                 Voidcurse.DoCurse(pookie, 3);

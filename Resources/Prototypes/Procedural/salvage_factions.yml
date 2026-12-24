@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2023 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 chavonadelal <156101927+chavonadelal@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 - type: salvageFaction
   id: Xenos
@@ -41,15 +35,19 @@
     #- proto: MobCarpHolo
     #  cost: 5
     #  prob: 0.1
-    #- proto: MobCarpMagic
-    #  cost: 5
-    #  prob: 0.1
+    - proto: MobCarpMagic #CorvaxGoob
+      cost: 5
+      prob: 0.1
     - proto: MobCarpRainbow # carp version of rouny...
       cost: 3
-      prob: 0.05
+      prob: 0.3 #CorvaxGoob-Edit 0.05 -> 0.3
     - proto: MobDragonDungeon
       cost: 10
       prob: 0.02
   configs:
     DefenseStructure: CarpStatue
     Megafauna: MobDragonDungeon
+  allowedDifficulties: #CorvaxGoob
+  - Easy
+  - Moderate
+  - Hard

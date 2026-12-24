@@ -134,6 +134,8 @@
   - SecurityDuffel
   - SecurityMessenger
   - WardenBackpackAlt
+  - WardenSatchelAlt
+  - WardenDuffelAlt
 
 # Science
 - type: loadoutGroup
@@ -189,7 +191,7 @@
   loadouts:
   - MusicianHelmetGolden
   - MusicianHelmetSilver
-  
+
 # Engineering
 - type: loadoutGroup
   id: EngineeringWelder

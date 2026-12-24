@@ -18,7 +18,7 @@ public sealed partial class LightDetectionComponent : Component
     /// Minimum light level for entity to be on light
     /// </summary>
     [DataField]
-    public float OnLightLevel = 1f;
+    public float OnLightLevel = 0.25f;
 
     public bool OnLight => CurrentLightLevel > OnLightLevel;
 }

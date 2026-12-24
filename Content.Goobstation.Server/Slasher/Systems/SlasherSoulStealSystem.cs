@@ -1,6 +1,6 @@
 using Content.Goobstation.Server.Devil.Contract;
 using Content.Goobstation.Shared.Slasher.Components;
-using Content.Goobstation.Shared.Slasher.Events;
+using Content.Goobstation.Shared.Slasher;
 using Content.Goobstation.Shared.Slasher.Objectives;
 using Content.Goobstation.Shared.Slasher.Systems;
 using Content.Server.AlertLevel;
@@ -10,9 +10,11 @@ using Content.Server.Ghost;
 using Content.Server.Light.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared.Actions;
+using Content.Shared.Alert;
 using Content.Shared.Atmos;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -21,70 +23,66 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
-using Content.Shared.Throwing;
-using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weather;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using FixedPoint2 = Content.Goobstation.Maths.FixedPoint.FixedPoint2;
 using System.Linq;
 using Content.Server.Light.Components;
+using Content.Shared.Light.Components;
 using Robust.Server.GameObjects;
+using Content.Shared.Inventory;
+using Content.Shared.Roles;
+using Content.Shared.Station;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Goobstation.Server.Slasher.Systems;
 
 /// <summary>
 /// Soul steal system for the slasher. Gives bonuses for stealing souls from incapacitated or dead targets.
 /// </summary>
-public sealed class SlasherSoulStealSystem : EntitySystem
+public sealed partial class SlasherSoulStealSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DevilContractSystem _devilContractSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly AlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly PoweredLightSystem _light = default!;
-    [Dependency] private readonly SlasherRegenerateSystem _regenerate = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedSlasherSoulStealSystem _sharedSoulSteal = default!;
+    [Dependency] private DevilContractSystem _devilContractSystem = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private StationSystem _stationSystem = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private AlertLevelSystem _alertLevel = default!;
+    [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PoweredLightSystem _light = default!;
+    [Dependency] private SlasherRegenerateSystem _regenerate = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedStationSpawningSystem _spawning = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SlasherSoulStealComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<SlasherSoulStealComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<SlasherSoulStealComponent, SlasherSoulStealEvent>(OnSoulSteal);
-        SubscribeLocalEvent<SlasherSoulStealComponent, SlasherSoulStealDoAfterEvent>(OnSoulStealDoAfterComplete);
-        SubscribeLocalEvent<SlasherSoulStealMacheteBonusComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
-        SubscribeLocalEvent<SlasherSoulStealMacheteBonusComponent, ThrowDoHitEvent>(OnThrowHit);
-        SubscribeLocalEvent<SlasherSoulStealComponent, SlasherSummonMacheteEvent>(OnSummonMachete);
-        SubscribeLocalEvent<SlasherSoulStealComponent, DidEquipHandEvent>(OnDidEquipHand);
-        SubscribeLocalEvent<SlasherSoulStealComponent, DamageModifyEvent>(OnDamageModify);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<SlasherSoulStealComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.ActionId);
+        _alerts.ShowAlert(ent.Owner, ent.Comp.Alert);
+        Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<SlasherSoulStealComponent> ent, ref ComponentShutdown args)
     {
         _actions.RemoveAction(ent.Comp.ActionEntity);
+        _alerts.ClearAlert(ent.Owner, ent.Comp.Alert);
     }
 
     /// <summary>
@@ -92,6 +90,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
     /// </summary>
     /// <param name="ent">Owner of the SlasherSoulStealComponent</param>
     /// <param name="args">SlasherSoulStealEvent</param>
+    [SubscribeLocalEvent]
     private void OnSoulSteal(Entity<SlasherSoulStealComponent> ent, ref SlasherSoulStealEvent args)
     {
         if (args.Handled || !args.Target.Valid)
@@ -163,6 +162,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
     /// </summary>
     /// <param name="ent">SlasherSoulStealComponent</param>
     /// <param name="ev">SlasherSoulStealDoAfterEvent</param>
+    [SubscribeLocalEvent]
     private void OnSoulStealDoAfterComplete(Entity<SlasherSoulStealComponent> ent, ref SlasherSoulStealDoAfterEvent ev)
     {
         if (ev.Cancelled || ev.Args.Target == null)
@@ -180,7 +180,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
 
         var alive = _mobState.IsAlive(target);
 
-        var bruteBonus = alive ? comp.AliveBruteBonusPerSoul : comp.DeadBruteBonusPerSoul;
+        var damageBonus = alive ? comp.AliveDamageBonusPerSoul : comp.DeadDamageBonusPerSoul;
         var armorBonus = alive ? comp.AliveArmorPercentPerSoul : comp.DeadArmorPercentPerSoul;
 
         if (alive)
@@ -189,8 +189,8 @@ public sealed class SlasherSoulStealSystem : EntitySystem
             comp.DeadSouls++;
 
         // Update absorb souls objective progress
-        if (_mindSystem.TryGetMind(user, out var mindId, out var mind))
-            foreach (var objUid in mind.Objectives)
+        if (_mindSystem.TryGetMind(user, out _, out var mind))
+            foreach (var objUid in mind.Objectives.ToList())
             {
                 if (!TryComp<SlasherAbsorbSoulsConditionComponent>(objUid, out var absorbObj))
                     continue;
@@ -208,7 +208,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
 
         //TryFlavorTwistLimbs(user, target); // TODO Originally intended to take off their limbs and replace them with limbs from random species but I couldn't get it working properly
         ApplyArmorBonus(user, armorBonus, comp);
-        ApplyMacheteBonus(user, bruteBonus, comp);
+        ApplyMacheteBonus(user, damageBonus, comp);
 
         var totalSouls = comp.AliveSouls + comp.DeadSouls;
 
@@ -231,6 +231,8 @@ public sealed class SlasherSoulStealSystem : EntitySystem
         {
             comp.HasAscended = true;
 
+            RaiseLocalEvent(new SlasherAscendedEvent(user));
+
             // Initialize the light flicker timer when ascending
             comp.NextLightFlicker = _timing.CurTime + comp.LightFlickerInterval;
 
@@ -244,10 +246,14 @@ public sealed class SlasherSoulStealSystem : EntitySystem
                 var xform = Transform(user);
                 _weather.SetWeather(xform.MapID, _protoMan.Index<WeatherPrototype>("Storm"), null);
 
+                // Swap clothing if the kit defines ascension gear
+                if (comp.AscensionGear != null)
+                    ApplyAscensionGear(user, comp.AscensionGear.Value);
+
                 // Make station announcement from Central Command
                 _chatSystem.DispatchStationAnnouncement(
                     station.Value,
-                    Loc.GetString("slasher-soulsteal-ascendance"),
+                    Loc.GetString(comp.AscendanceAnnouncementKey),
                     sender: Loc.GetString("comms-console-announcement-title-centcom"),
                     playDefaultSound: false,
                     announcementSound: null,
@@ -269,22 +275,48 @@ public sealed class SlasherSoulStealSystem : EntitySystem
         Dirty(user, comp);
     }
 
+    /// <summary>
+    /// Strips the slots covered by the ascension gear, then equips it.
+    /// </summary>
+    private void ApplyAscensionGear(EntityUid user, ProtoId<StartingGearPrototype> gearProto)
+    {
+        if (!_protoMan.TryIndex(gearProto, out var loadout))
+            return;
+
+        // Strip any slot the ascension gear will fill so items don't stack
+        if (_inventory.TryGetSlots(user, out var slots))
+            foreach (var slot in slots)
+            {
+                if (string.IsNullOrEmpty(((IEquipmentLoadout) loadout).GetGear(slot.Name)))
+                    continue;
+
+                if (_inventory.TryGetSlotEntity(user, slot.Name, out var worn) && worn != null)
+                {
+                    _inventory.TryUnequip(user, slot.Name, silent: true, force: true);
+                    QueueDel(worn.Value);
+                }
+            }
+
+        _spawning.EquipStartingGear(user, loadout);
+    }
+
     private static void ApplyArmorBonus(EntityUid user, float percent, SlasherSoulStealComponent comp)
     {
         if (percent <= 0f)
             return;
 
-        comp.ArmorReduction = MathF.Min(comp.ArmorReduction + percent, comp.ArmorCap);
+        comp.ArmorPercent = MathF.Min(comp.ArmorPercent + percent, comp.ArmorCap);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModify(Entity<SlasherSoulStealComponent> ent, ref DamageModifyEvent args)
     {
-        var reduction = ent.Comp.ArmorReduction;
+        var reduction = ent.Comp.ArmorPercent;
         if (reduction <= 0f || args.Damage.Empty)
             return;
 
         var pairs = args.Damage.DamageDict.ToArray();
-        var factor = 1f - reduction;
+        var factor = 1f - reduction / 100f;
         foreach (var kv in pairs)
         {
             var type = kv.Key;
@@ -307,56 +339,26 @@ public sealed class SlasherSoulStealSystem : EntitySystem
             return null;
 
         foreach (var held in _hands.EnumerateHeld((user, hands)))
-        {
             if (HasComp<SlasherMassacreMacheteComponent>(held))
                 return held;
-        }
 
         return null;
     }
 
-    // Apply brute bonus to machete
-    private void ApplyMacheteBonus(EntityUid user, float bruteBonus, SlasherSoulStealComponent comp)
+    // Apply damage bonus to machete
+    private void ApplyMacheteBonus(EntityUid user, DamageSpecifier damageBonus, SlasherSoulStealComponent comp)
     {
-        if (bruteBonus <= 0f)
+        if (damageBonus.Empty)
             return;
 
         var machete = GetMachete(user);
         if (machete == null)
             return;
 
-        var bonusComp = EnsureComp<SlasherSoulStealMacheteBonusComponent>(machete.Value);
-        bonusComp.SlashBonus += bruteBonus;
-        comp.TotalAppliedBruteBonus += bruteBonus;
+        comp.TotalAppliedDamageBonus += damageBonus;
         comp.LastMachete = machete.Value;
-        Dirty(machete.Value, bonusComp);
-    }
-
-    /// <summary>
-    /// Slasher - Handles the machete bonus damage from stealing souls
-    /// </summary>
-    /// <param name="ent">SlasherSoulStealMacheteBonusComponent</param>
-    /// <param name="args">GetMeleeDamageEvent</param>
-    private void OnGetMeleeDamage(Entity<SlasherSoulStealMacheteBonusComponent> ent, ref GetMeleeDamageEvent args)
-    {
-        if (ent.Comp.SlashBonus <= 0f)
-            return;
-
-        var add = new DamageSpecifier();
-
-        add.DamageDict.Add("Slash", ent.Comp.SlashBonus);
-        args.Damage += add;
-    }
-
-    private void OnThrowHit(Entity<SlasherSoulStealMacheteBonusComponent> ent, ref ThrowDoHitEvent args)
-    {
-        if (ent.Comp.SlashBonus <= 0f || TerminatingOrDeleted(args.Target))
-            return;
-
-        var dmgAdj = new DamageSpecifier();
-
-        dmgAdj.DamageDict.Add("Slash", ent.Comp.SlashBonus);
-        _damageable.TryChangeDamage(args.Target, dmgAdj, true, origin: args.Component.Thrower);
+        Dirty(user, comp);
+        _sharedSoulSteal.SetBonus(machete.Value, comp.TotalAppliedDamageBonus);
     }
 
     /// <summary>
@@ -364,6 +366,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
     /// </summary>
     /// <param name="ent">SlasherSoulStealComponent</param>
     /// <param name="args">SlasherSummonMacheteEvent</param>
+    [SubscribeLocalEvent]
     private void OnSummonMachete(Entity<SlasherSoulStealComponent> ent, ref SlasherSummonMacheteEvent args)
     {
         var machete = GetMachete(ent.Owner);
@@ -372,17 +375,14 @@ public sealed class SlasherSoulStealSystem : EntitySystem
         {
             ent.Comp.LastMachete = machete.Value;
 
-            if (ent.Comp.TotalAppliedBruteBonus > 0f)
-            {
-                var bonusComp = EnsureComp<SlasherSoulStealMacheteBonusComponent>(machete.Value);
-                bonusComp.SlashBonus = ent.Comp.TotalAppliedBruteBonus;
-                Dirty(machete.Value, bonusComp);
-            }
+            if (!ent.Comp.TotalAppliedDamageBonus.Empty)
+                _sharedSoulSteal.SetBonus(machete.Value, ent.Comp.TotalAppliedDamageBonus);
 
             Dirty(ent);
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnDidEquipHand(Entity<SlasherSoulStealComponent> ent, ref DidEquipHandEvent args)
     {
         if (!HasComp<SlasherMassacreMacheteComponent>(args.Equipped))
@@ -390,12 +390,8 @@ public sealed class SlasherSoulStealSystem : EntitySystem
 
         ent.Comp.LastMachete = args.Equipped;
 
-        if (ent.Comp.TotalAppliedBruteBonus > 0f)
-        {
-            var bonusComp = EnsureComp<SlasherSoulStealMacheteBonusComponent>(args.Equipped);
-            bonusComp.SlashBonus = ent.Comp.TotalAppliedBruteBonus;
-            Dirty(args.Equipped, bonusComp);
-        }
+        if (!ent.Comp.TotalAppliedDamageBonus.Empty)
+            _sharedSoulSteal.SetBonus(args.Equipped, ent.Comp.TotalAppliedDamageBonus);
 
         Dirty(ent);
     }
@@ -431,23 +427,23 @@ public sealed class SlasherSoulStealSystem : EntitySystem
         var flickerCounter = 0;
         foreach (var entity in entities)
         {
-            if (!HasComp<PointLightComponent>(entity) && !HasComp<PoweredLightComponent>(entity))
+            if (!HasComp<PointLightComponent>(entity))
                 continue;
 
             var handled = false;
 
-            // For powered lights, 50/50 chance to either flicker or destroy the bulb
-            if (TryComp<PoweredLightComponent>(entity, out var lightComp) && _random.Prob(0.5f))
-                // Destroy the light bulb
-                if (_light.TryDestroyBulb(entity, lightComp))
+            if (TryComp<PoweredLightComponent>(entity, out var lightComp)
+                && _random.Prob(0.85f))
+            {
+                if (_random.Prob(0.2f) && _light.TryDestroyBulb(entity, lightComp))
                     handled = true;
                 else
                 {
-                    // Flicker the light via ghost boo event
                     var ev = new GhostBooEvent();
                     RaiseLocalEvent(entity, ev);
                     handled = ev.Handled;
                 }
+            }
 
             if (handled)
                 flickerCounter++;

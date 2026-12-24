@@ -127,6 +127,7 @@
   - type: ContainerContainer
     containers:
       PDA-id: !type:ContainerSlot {}
+      PDA-pen: !type:ContainerSlot {}
       PDA-pai: !type:ContainerSlot {}
       Cartridge-Slot: !type:ContainerSlot {}
       program-container: !type:Container
@@ -139,7 +140,7 @@
       - NotekeeperCartridge
       - NewsReaderCartridge
       - NanoChatCartridge
-      - MailMetricsCartridge
+      #- MailMetricsCartridge CorvaxGoob временно вырезано оффгубами - Марти. Искать по todo <mailfix>
       - WantedListCartridge
     cartridgeSlot:
       priority: -1
@@ -156,3 +157,10 @@
     interfaces:
       enum.PdaUiKey.Key:
         type: PdaBoundUserInterface
+
+- type: entity
+  id: SyndiOperativePDAUnremoveable
+  parent: SyndiOperativePDA
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable

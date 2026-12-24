@@ -1,23 +1,3 @@
-// SPDX-FileCopyrightText: 2021 Paul <ritter.paul1+git@googlemail.com>
-// SPDX-FileCopyrightText: 2021 Paul Ritter <ritter.paul1@googlemail.com>
-// SPDX-FileCopyrightText: 2022 Acruid <shatter66@gmail.com>
-// SPDX-FileCopyrightText: 2022 Kara D <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2022 Moony <moonheart08@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 Vera Aguilera Puerto <gradientvera@outlook.com>
-// SPDX-FileCopyrightText: 2022 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2022 mirrorcult <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2022 moonheart08 <moonheart08@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 MilenVolf <63782763+MilenVolf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -28,6 +8,7 @@ using Content.Shared.Chunking;
 using Content.Shared.Database;
 using Content.Shared.Decals;
 using Content.Shared.Maps;
+using Content.Shared._CorvaxGoob.CCCVars; // CorvaxGoob-DecalSendInterval
 using Microsoft.Extensions.ObjectPool;
 using Robust.Server.Player;
 using Robust.Shared;
@@ -65,6 +46,12 @@ namespace Content.Server.Decals
         private UpdatePlayerJob _updateJob;
         private List<ICommonSession> _sessions = new();
 
+        // CorvaxGoob-DecalSendInterval-Start
+        private float _sendInterval;
+        private float _sendAccumulator;
+        private bool _flushDirtyChunks;
+        // CorvaxGoob-DecalSendInterval-End
+
         // If this ever gets parallelised then you'll want to increase the pooled count.
         private ObjectPool<HashSet<Vector2i>> _chunkIndexPool =
             new DefaultObjectPool<HashSet<Vector2i>>(
@@ -92,6 +79,7 @@ namespace Content.Server.Decals
             SubscribeLocalEvent<PostGridSplitEvent>(OnGridSplit);
 
             Subs.CVar(_conf, CVars.NetPVS, OnPvsToggle, true);
+            Subs.CVar(_conf, CCCVars.DecalSendInterval, value => _sendInterval = value, true); // CorvaxGoob-DecalSendInterval
         }
 
         private void OnPvsToggle(bool value)
@@ -340,11 +328,26 @@ namespace Content.Server.Decals
             comp.DecalIndex[decalId] = chunkIndices;
             DirtyChunk(gridId.Value, chunkIndices, chunk);
 
+            // CorvaxGoob-Start-Footprint-Refactoring
+            var addedEv = new DecalAddedEvent(gridId.Value, decalId, decal);
+            RaiseLocalEvent(gridId.Value, ref addedEv);
+            // CorvaxGoob-End-Footprint-Refactoring
+
             return true;
         }
 
         public override bool RemoveDecal(EntityUid gridId, uint decalId, DecalGridComponent? component = null)
             => RemoveDecalInternal(gridId, decalId, out _, component);
+
+        // CorvaxGoob-Start-Footprint-Refactoring
+        protected override void OnDecalRemoved(EntityUid gridId, uint decalId, DecalGridComponent component, Vector2i indices, DecalChunk chunk)
+        {
+            base.OnDecalRemoved(gridId, decalId, component, indices, chunk);
+
+            var ev = new DecalRemovedEvent(gridId, decalId, indices);
+            RaiseLocalEvent(gridId, ref ev);
+        }
+        // CorvaxGoob-End-Footprint-Refactoring
 
         public override HashSet<(uint Index, Decal Decal)> GetDecalsInRange(EntityUid gridId, Vector2 position, float distance = 0.75f, Func<Decal, bool>? validDelegate = null)
         {
@@ -451,15 +454,21 @@ namespace Content.Server.Decals
         {
             base.Update(frameTime);
 
-            foreach (var ent in _dirtyChunks.Keys)
+            // CorvaxGoob-DecalSendInterval-Start
+            // A changed chunk is resent whole to every viewer, so batch changes instead of resending each tick
+            _sendAccumulator += frameTime;
+            _flushDirtyChunks = _sendAccumulator >= _sendInterval;
+            if (_flushDirtyChunks)
             {
-                if (TryGetEntity(ent, out var uid) && TryComp(uid, out DecalGridComponent? decals))
-                    Dirty(uid.Value, decals);
+                _sendAccumulator = 0;
+                FlushDirtyChunks();
             }
+            // CorvaxGoob-DecalSendInterval-End
 
             if (!PvsEnabled)
             {
-                _dirtyChunks.Clear();
+                if (_flushDirtyChunks) // CorvaxGoob-DecalSendInterval
+                    _dirtyChunks.Clear();
                 return;
             }
 
@@ -479,8 +488,29 @@ namespace Content.Server.Decals
                     _parMan.ProcessNow(_updateJob, _sessions.Count);
             }
 
-            _dirtyChunks.Clear();
+            if (_flushDirtyChunks) // CorvaxGoob-DecalSendInterval
+                _dirtyChunks.Clear();
         }
+
+        // CorvaxGoob-DecalSendInterval-Start
+        private void FlushDirtyChunks()
+        {
+            foreach (var (netGrid, indices) in _dirtyChunks)
+            {
+                if (!TryGetEntity(netGrid, out var uid) || !TryComp(uid, out DecalGridComponent? decals))
+                    continue;
+
+                // Delta states only include chunks modified after the client's last acked tick, so restamp delayed changes
+                foreach (var index in indices)
+                {
+                    if (decals.ChunkCollection.ChunkCollection.TryGetValue(index, out var chunk))
+                        chunk.LastModified = _timing.CurTick;
+                }
+
+                Dirty(uid.Value, decals);
+            }
+        }
+        // CorvaxGoob-DecalSendInterval-End
 
         public void UpdatePlayer(ICommonSession player)
         {
@@ -539,7 +569,13 @@ namespace Content.Server.Decals
             foreach (var (netGrid, gridChunks) in chunksInRange)
             {
                 var newChunks = _chunkIndexPool.Get();
-                _dirtyChunks.TryGetValue(netGrid, out var dirtyChunks);
+
+                // CorvaxGoob-DecalSendInterval-Start
+                // Chunks entering view are still sent every tick, only changed ones wait for the flush
+                HashSet<Vector2i>? dirtyChunks = null;
+                if (_flushDirtyChunks)
+                    _dirtyChunks.TryGetValue(netGrid, out dirtyChunks);
+                // CorvaxGoob-DecalSendInterval-End
 
                 if (!previouslySent.TryGetValue(netGrid, out var previousChunks))
                     newChunks.UnionWith(gridChunks);

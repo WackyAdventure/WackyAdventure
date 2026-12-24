@@ -1,12 +1,8 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Damage;
 using Content.Shared.Physics;
 using Robust.Shared.GameStates;
@@ -18,10 +14,13 @@ using Robust.Shared.Utility;
 namespace Content.Shared._Goobstation.Wizard.Traps;
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class IceCubeComponent : Component
+public sealed partial class IceCubeComponent : BaseSpriteOverlayComponent
 {
     [ViewVariables(VVAccess.ReadOnly)]
     public BodyType? OldBodyType = null;
+
+    [ViewVariables(VVAccess.ReadOnly)]
+    public bool AddedBlockMovement;
 
     [DataField]
     public BodyType FrozenBodyType = BodyType.Dynamic;
@@ -69,10 +68,6 @@ public sealed partial class IceCubeComponent : Component
     public TimeSpan BreakFreeDelay = TimeSpan.FromSeconds(10);
 
     [DataField]
-    public SpriteSpecifier Sprite =
-        new SpriteSpecifier.Rsi(new ResPath("_Goobstation/Wizard/Effects/effects.rsi"), "ice_cube");
-
-    [DataField]
     public DamageModifierSet DamageReduction = new()
     {
         Coefficients =
@@ -82,6 +77,13 @@ public sealed partial class IceCubeComponent : Component
             { "Piercing", 0.35f },
         },
     };
+
+    public override Enum Key { get; set; } = IceCubeKey.Key;
+
+    public override SpriteSpecifier? Sprite { get; set; } =
+        new SpriteSpecifier.Rsi(new ResPath("_Goobstation/Wizard/Effects/effects.rsi"), "ice_cube");
+
+    public override bool Unshaded { get; set; } = false;
 }
 
 public enum IceCubeKey : byte

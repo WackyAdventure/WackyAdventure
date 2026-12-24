@@ -1,16 +1,20 @@
-// SPDX-FileCopyrightText: 2025 Evaisa <mail@evaisa.dev>
-// SPDX-FileCopyrightText: 2025 RichardBlonski <48651647+RichardBlonski@users.noreply.github.com>
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Throwing;
+using Content.Goobstation.Common.Weapons;
 using Content.Shared._DV.Abilities;
 using Content.Shared._Starlight.VentCrawling;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Climbing.Events;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Maps;
+using Content.Shared.Movement.Pulling.Components; // CorvaxGoob
+using Content.Shared.Movement.Pulling.Systems; // CorvaxGoob
 using Content.Shared.Physics;
 using Content.Shared.Popups;
+using Content.Shared.Pulling.Events; // CorvaxGoob
 using Content.Shared.Stealth;
+using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Stealth.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -32,20 +36,21 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Goobstation.Shared.FloorGoblin;
 
-public abstract class SharedCrawlUnderFloorSystem : EntitySystem
+public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileManager = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly SharedStealthSystem _stealth = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ITileDefinitionManager _tileManager = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private TileSystem _tile = default!;
+    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private PullingSystem _pulling = default!; // CorvaxGoob
 
     public override void Initialize()
     {
@@ -57,7 +62,28 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
         SubscribeLocalEvent<CrawlUnderFloorComponent, MoveEvent>(OnMove);
         SubscribeLocalEvent<CrawlUnderFloorComponent, PreventCollideEvent>(OnPreventCollision);
         SubscribeLocalEvent<CrawlUnderFloorComponent, AttackAttemptEvent>(OnAttemptAttack);
+        SubscribeLocalEvent<CrawlUnderFloorComponent, StartPullAttemptEvent>(OnAttemptPull); // CorvaxGoob
         SubscribeLocalEvent<AttackAttemptEvent>(OnAnyAttackAttempt);
+        SubscribeLocalEvent<CrawlUnderFloorComponent, StepTriggerAttemptEvent>(OnStepTriggerAttempt);
+        SubscribeLocalEvent<CrawlUnderFloorComponent, HeavyAttackTargetAttemptEvent>(OnHeavyAttackTargetAttempt);
+    }
+
+    // CorvaxGoob
+    private void OnAttemptPull(EntityUid uid, CrawlUnderFloorComponent comp, StartPullAttemptEvent args)
+    {
+        if (IsHidden(uid, comp) && !IsOnSubfloor(uid))
+            args.Cancel();
+    }
+
+    // CorvaxGoob
+    private void StopPullingIfActive(EntityUid uid)
+    {
+        if (TryComp<PullerComponent>(uid, out var puller)
+            && puller.Pulling is { } pulled
+            && TryComp<PullableComponent>(pulled, out var pullable))
+        {
+            _pulling.TryStopPull(pulled, pullable, uid);
+        }
     }
 
     private void OnMapInit(EntityUid uid, CrawlUnderFloorComponent component, MapInitEvent args)
@@ -113,9 +139,7 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
 
         args.Handled = result;
     }
-
-
-    private void OnAttemptClimb(EntityUid uid, CrawlUnderFloorComponent component, AttemptClimbEvent args)
+    private void OnAttemptClimb(EntityUid uid, CrawlUnderFloorComponent component, ref AttemptClimbEvent args)
     {
         if (component.Enabled)
             args.Cancelled = true;
@@ -144,6 +168,18 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
     {
         if (IsHidden(uid, comp))
             args.Cancel();
+    }
+
+    private void OnStepTriggerAttempt(Entity<CrawlUnderFloorComponent> ent, ref StepTriggerAttemptEvent args)
+    {
+        if (IsHidden(ent, ent.Comp))
+            args.Cancelled = true;
+    }
+
+    private void OnHeavyAttackTargetAttempt(Entity<CrawlUnderFloorComponent> ent, ref HeavyAttackTargetAttemptEvent args)
+    {
+        if (IsHidden(ent, ent.Comp))
+            args.Cancelled = true;
     }
 
     private void OnAnyAttackAttempt(AttackAttemptEvent ev)
@@ -176,6 +212,9 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
             args.Cancelled = true;
             return;
         }
+
+        if (HasComp<ThrownItemComponent>(otherUid) && IsHidden(uid, component))
+            args.Cancelled = true;
     }
 
     protected void PlayDuendeSound(EntityUid uid, float probability = 0.3f)
@@ -218,8 +257,6 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
         component.ChangedFixtureLayers.Clear();
         return true;
     }
-
-
     public bool IsOnCollidingTile(EntityUid uid)
     {
         // If we're under the floor, don't consider any tiles as colliding
@@ -339,10 +376,13 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
         // Evil hud overlay hiding shitcode that hijacks StealthComponent
         if (enabled)
         {
+            StopPullingIfActive(uid); // CorvaxGoob
+
             var stealth = EnsureComp<StealthComponent>(uid);
             if (!stealth.Enabled)
             {
                 _stealth.SetEnabled(uid, true);
+                _stealth.SetVisibility(uid, -1f, stealth); // CorvaxGoob
                 Dirty(uid, stealth);
             }
         }
@@ -350,6 +390,7 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
         {
             if (TryComp<StealthComponent>(uid, out var stealth) && stealth.Enabled)
             {
+                _stealth.SetVisibility(uid, 1f, stealth); // CorvaxGoob
                 _stealth.SetEnabled(uid, false);
                 Dirty(uid, stealth);
             }
@@ -392,3 +433,4 @@ public abstract class SharedCrawlUnderFloorSystem : EntitySystem
         return true;
     }
 }
+

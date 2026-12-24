@@ -11,12 +11,6 @@
       "name": "abductor_mod"
     },
     {
-      "name": "flash"
-    },
-    {
-      "name": "dna"
-    },
-    {
       "name": "airalarm_electronics"
     },
     {
@@ -141,6 +135,9 @@
     },
     {
       "name": "cpu_syndicate"
+    },
+    {
+        "name": "cpu_wizard"
     },
     {
       "name": "cpu_centcomm"
@@ -329,9 +326,9 @@
       "name": "selfrepair_on",
       "delays": [
         [
-          0.1, 
-          0.1, 
-          0.1, 
+          0.1,
+          0.1,
+          0.1,
           0.1
         ]
       ]

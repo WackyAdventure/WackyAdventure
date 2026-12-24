@@ -62,11 +62,5 @@ Resources/Maps/**.yml merge=mapping-merge-driver
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
-
-###############################################################################
-Resources/Maps/**/*.yml linguist-vendored
-Resources/Maps/**/*.yaml linguist-vendored
-
-*.dmi linguist-vendored
-*.ogg linguist-vendored
-*.wav linguist-vendored
+# todo marty
+Changelog.yml merge=union

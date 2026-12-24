@@ -9,7 +9,6 @@ public enum NodeGroupID : byte
     AMEngine,
     Pipe,
     WireNet,
-    LiquidPipe,
 
     /// <summary>
     /// Group used by the TEG.
@@ -17,4 +16,5 @@ public enum NodeGroupID : byte
     /// <seealso cref="Content.Server.Power.Generation.Teg.TegSystem"/>
     /// <seealso cref="Content.Server.Power.Generation.Teg.TegNodeGroup"/>
     Teg,
+    ExCable,
 }

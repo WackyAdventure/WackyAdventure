@@ -1,18 +1,4 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 CerberusWolfie <wb.johnb.willis@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ilya246 <ilyukarno@gmail.com>
-// SPDX-FileCopyrightText: 2025 Milon <milonpl.git@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 Rinary <72972221+Rinary1@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Blob;
 using Content.Goobstation.Shared.Blob.Components;
@@ -30,12 +16,15 @@ using Content.Shared.Atmos;
 using Content.Shared.Inventory;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
+using Content.Shared.Movement.Components; // CorvaxGoob
+using Content.Shared.Movement.Systems; // CorvaxGoob
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Physics;
 using Content.Shared._Starlight.CollectiveMind;
 using Content.Shared.Tag;
+using Content.Shared.Temperature.Components;
 using Content.Shared.Trigger.Systems;
 using Content.Shared.Zombies;
 using Robust.Server.Player;
@@ -47,19 +36,20 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.Blob;
 
-public sealed class ZombieBlobSystem : SharedZombieBlobSystem
+public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
 {
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IChatManager _chatMan = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private TriggerSystem _trigger = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!; // CorvaxGoob
 
     private const int ClimbingCollisionGroup = (int) (CollisionGroup.BlobImpassable);
 
@@ -113,7 +103,6 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
             _physics.SetCollisionMask(uid, name, fixture, fixture.CollisionMask & ~ClimbingCollisionGroup, fixturesComp);
         }
     }
-
     private void OnStartup(EntityUid uid, ZombieBlobComponent component, ComponentStartup args)
     {
         _ui.CloseUis(uid);
@@ -143,10 +132,10 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
 
         EnsureComp<PressureImmunityComponent>(uid);
 
-        if (TryComp<TemperatureComponent>(uid, out var temperatureComponent))
+        if (TryComp<TemperatureDamageComponent>(uid, out var temperatureDamageComponent))
         {
-            component.OldColdDamageThreshold = temperatureComponent.ColdDamageThreshold;
-            temperatureComponent.ColdDamageThreshold = 0;
+            component.OldColdDamageThreshold = temperatureDamageComponent.ColdDamageThreshold;
+            temperatureDamageComponent.ColdDamageThreshold = 0;
         }
 
         if (TryComp<FixturesComponent>(uid, out var fixturesComp))
@@ -187,9 +176,10 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
 
         var ev = new EntityZombifiedEvent(uid);
         RaiseLocalEvent(uid, ref ev, true);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid); // CorvaxGoob
     }
 
-    private void OnShutdown(EntityUid uid, ZombieBlobComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, ZombieBlobComponent component, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(uid))
             return;
@@ -200,10 +190,11 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
         RemComp<HTNComponent>(uid);
         // RemComp<ReplacementAccentComponent>(uid); // Languages - No need for accents.
         RemComp<PressureImmunityComponent>(uid);
+        RemComp<RelayInputMoverComponent>(uid); // CorvaxGoob
 
-        if (TryComp<TemperatureComponent>(uid, out var temperatureComponent) && component.OldColdDamageThreshold != null)
+        if (TryComp<TemperatureDamageComponent>(uid, out var temperatureDamageComponent) && component.OldColdDamageThreshold != null)
         {
-            temperatureComponent.ColdDamageThreshold = component.OldColdDamageThreshold.Value;
+            temperatureDamageComponent.ColdDamageThreshold = component.OldColdDamageThreshold.Value;
         }
 
         _tagSystem.RemoveTag(uid, "BlobMob");
@@ -215,8 +206,11 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
             _roleSystem.MindTryRemoveRole<BlobRoleComponent>(mindComp.Mind.Value);
         }
         */
-        _trigger.Trigger(component.BlobPodUid);
-        QueueDel(component.BlobPodUid);
+        if (Exists(component.BlobPodUid) && !TerminatingOrDeleted(component.BlobPodUid)) // CorvaxGoob
+        {
+            _trigger.Trigger(component.BlobPodUid);
+            QueueDel(component.BlobPodUid);
+        }
 
         EnsureComp<NpcFactionMemberComponent>(uid);
         foreach (var factionId in component.OldFactions)
@@ -238,6 +232,8 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
             }
             component.DisabledFixtureMasks.Clear();
         }
+
+        _movementSpeed.RefreshMovementSpeedModifiers(uid); // CorvaxGoob
     }
 
     private void OnMobStateChanged(EntityUid uid, ZombieBlobComponent component, MobStateChangedEvent args)
@@ -250,3 +246,4 @@ public sealed class ZombieBlobSystem : SharedZombieBlobSystem
         }
     }
 }
+

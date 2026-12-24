@@ -1,9 +1,5 @@
-// SPDX-FileCopyrightText: 2022 Moony <moonheart08@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
-using Content.Client.Administration.Components;
 using Content.Shared.Administration.Components;
 using Robust.Client.GameObjects;
 
@@ -28,7 +24,7 @@ public sealed class HeadstandSystem : EntitySystem
         }
     }
 
-    private void OnHeadstandRemoved(EntityUid uid, HeadstandComponent component, ComponentShutdown args)
+    private void OnHeadstandRemoved(EntityUid uid, HeadstandComponent component, ref ComponentShutdown args)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;

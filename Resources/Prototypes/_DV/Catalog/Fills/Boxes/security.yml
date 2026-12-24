@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -14,6 +11,19 @@
     - state: box_security
     - sprite: _DV/Objects/Storage/boxes.rsi
       state: recorder
+  - type: Storage # CorvaxGoob-Start
+    maxItemSize: Small
+    grid:
+    - 0,0,2,2
+    whitelist:
+      components:
+      - TapeRecorder
+      - TapeCassette
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+    size: Large
+    shape:
+    - 0,0,1,1 # CorvaxGoob-End
   - type: StorageFill
     contents:
     - id: CassetteTape

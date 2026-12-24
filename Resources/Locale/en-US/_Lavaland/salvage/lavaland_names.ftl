@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Rouden <149893554+Roudenn@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 lavaland-planet-name-unknown = Unknown Planet
 lavaland-planet-name-lavaland = Lavaland Planet
 lavaland-planet-name-icemoon = IceMoon
@@ -42,6 +36,7 @@ lavaland-ruin-generator = Generator graveyard
 lavaland-ruin-mug = Mug factory
 lavaland-ruin-temple = Nar'Sie temple
 lavaland-ruin-flock-large = Strange glass ruins
+lavaland-ruin-reclaimer = NT-Reclaimer
 lavaland-ruin-lava_outpost = Lava Outpost
 lavaland-ruin-lava_clown_base = Clown Base
 lavaland-ruin-ratvar = Ratvar's Sanctum
@@ -51,3 +46,4 @@ lavaland-ruin-warehouse = Warehouse
 lavaland-ruin-syndicate_shuttle = Syndicate Shuttle
 lavaland-ruin-unathi = Unathi
 lavaland-ruin-crystal = Lava Crystal
+lavaland-ruin-jadnost = Ruins of Jadnost

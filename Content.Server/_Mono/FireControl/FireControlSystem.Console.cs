@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Copyright Rane (elijahrane@gmail.com) 2025
@@ -35,7 +32,7 @@ public sealed partial class FireControlSystem : EntitySystem
             UnregisterConsole(uid, component);
     }
 
-    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ref ComponentShutdown args)
     {
         UnregisterConsole(uid, component);
     }

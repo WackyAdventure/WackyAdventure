@@ -50,7 +50,7 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
     private void OnXenomorphEvolutionMapInit(EntityUid uid, XenomorphEvolutionComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.EvolutionAction, component.EvolutionActionId);
 
-    private void OnXenomorphEvolutionShutdown(EntityUid uid, XenomorphEvolutionComponent component, ComponentShutdown args) =>
+    private void OnXenomorphEvolutionShutdown(EntityUid uid, XenomorphEvolutionComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.EvolutionAction);
 
     private void OnEvolutionsAction(EntityUid uid, XenomorphEvolutionComponent component, ref EvolutionsActionEvent args)
@@ -83,6 +83,9 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("xenomorphs-evolution-not-enough-points", ("seconds", (component.Max - component.Points) / component.PointsPerSecond)), uid, uid);
             return;
         }
+
+        if (!IsAvailableEvolution(component.EvolvesTo, args.SelectedItem))
+            return;
 
         if (Evolve(uid, args.SelectedItem, component.EvolutionDelay))
             return;
@@ -141,6 +144,20 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
 
             _popup.PopupEntity(Loc.GetString("xenomorphs-evolution-ready"), uid, uid, PopupType.Large);
         }
+    }
+
+    private static bool IsAvailableEvolution(List<RadialSelectorEntry> entries, string? evolveTo)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.Prototype == evolveTo)
+                return true;
+
+            if (entry.Category != null && IsAvailableEvolution(entry.Category.Entries, evolveTo))
+                return true;
+        }
+
+        return false;
     }
 
     public bool Evolve(EntityUid uid, string? evolveTo, TimeSpan evolutionDelay, bool checkNeedCasteDeath = true)

@@ -1,15 +1,3 @@
-# SPDX-FileCopyrightText: 2022 Flipp Syder <76629141+vulppine@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2022 Morbo <14136326+Morb0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Daniil Sikinami <60344369+VigersRay@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 alert-level-announcement = Attention! Station alert level is now {$name}! {$announcement}
 
 alert-level-unknown = Unknown.
@@ -61,10 +49,19 @@ alert-level-honk = Honk
 alert-level-honk-announcement = A devious clown is on the loose and will cause cataclysmic damage if not executed! All crewmembers must collaborate in executing the clown if possible, or else evacuate.
 alert-level-honk-instructions = Crewmembers are advised to execute the clown.
 
-alert-level-dzeta = Dzeta
-alert-level-dzeta-announcement = Attention! Code Dzeta! You managed to destroy the death squad and thought that was it? Nope. We've targeted you with January Bluespace missiles, give us your order. Glory to NanoTrasen.
-alert-level-dzeta-instructions = Nothing can help you anymore, pray.
-
-alert-level-black = Black
-alert-level-black-announcement = Alert! Code Black! A critical man-made disaster has occurred. Singularity or Tesla is on the loose. Call an evacuation shuttle and evacuate the station NOW.
-alert-level-black-instructions = THE STATION HAS BEEN DECLARED UNSALVABLE. INSTRUCTIONS TO ALL DEPARTMENTS: IMMEDIATELY DROP WORK, FIND A CROWBAR AND A SPACESUIT, STAY IN GROUPS, AND PROCEED TO THE CARGO OR EVACUATION SHUTTLE. GLORY NANOTRACEN.
+alert-level-amber = Amber
+alert-level-amber-announcement = There is an immediate station ending threat. All crewmembers are to be armed by any means and all non-essential personnel must assist Security and the Heads of Staff in the defence of the station.
+alert-level-amber-instructions = Crewmembers are to be armed to fight a station ending threat.
+alert-level-amber-locked = Amber alert is locked. It must be unlocked by command authorization or a station-ending threat before it can be activated.
+alert-level-amber-unlocked = Amber alert unlocked. It can now be activated from any communications console.
+alert-level-amber-no-id = No ID card detected. Hold or wear an ID to swipe.
+alert-level-amber-needs-command = Unlocking amber alert must be initiated with a Captain or Head of Security ID.
+alert-level-amber-first-swipe = First ID accepted. Swipe a second, different command ID to unlock the amber alert.
+alert-level-amber-same-id = That ID was already swiped. A second, different command ID is required.
+alert-level-amber-needs-second-command = The second ID must have command access.
+alert-level-amber-verb-text = Unlock Amber Alert
+alert-level-amber-verb-message = Swipe your ID to unlock amber alert so it can be activated. Requires a Captain or Head of Security ID plus a second, different command ID.
+alert-level-amber-authorized-initiated-announcement = Amber alert unlock initiated by {$name}.
+alert-level-amber-authorized-announcement = Amber alert has been unlocked by {$name}.
+alert-level-amber-unknown-name = Unknown
+alert-level-amber-unlocked-announcement = Amber alert has been unlocked and can now be activated from any communications console.
