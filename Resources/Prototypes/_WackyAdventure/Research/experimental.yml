@@ -19,22 +19,22 @@
     - BluespaceTheory
   # Goobstation R&D Console rework end
 
-# - type: technology
-#   id: CrystalDestabilishment
-#   name: Дестабилизация блюспейса
-#   icon:
-#     sprite: _Goobstation/Objects/Materials/materials.rsi
-#     state: UnStabilityCrystal
-#   discipline: Experimental
-#   tier: 4
-#   cost: 50000
-#   recipeUnlocks:
-#   - CrystalDestabilishment
-#   # Goobstation R&D Console rework start
-#   position: -7,-2
-#   technologyPrerequisites:
-#     - BluespaceHarvester
-#   # Goobstation R&D Console rework end
+- type: technology
+  id: CrystalDestabilishment
+  name: Дестабилизация блюспейса
+  icon:
+    sprite: _WackyAdventure/Objects/Materials/materials.rsi
+    state: UnStabilityCrystal
+  discipline: Experimental
+  tier: 3
+  cost: 50000
+  recipeUnlocks:
+  - RedspaceForgeCircuitBoard
+  # Goobstation R&D Console rework start
+  position: -7,-2
+  technologyPrerequisites:
+    - BluespaceMining
+  # Goobstation R&D Console rework end
 
 - type: technology
   id: QuantumComponents
@@ -51,7 +51,21 @@
   - QuantumElectricMotor
   - QuantumPlate
   # Goobstation R&D Console rework start
-  position: -7,-2
+  position: -8,-2
   technologyPrerequisites:
-    - BluespaceMining
-  # Goobstation R&D Console rework end
+    - CrystalDestabilishment
+  
+- type: technology
+  id: HardsuitsProducing
+  name: Производство скафандров
+  icon:
+    sprite: _WackyAdventure/Structures/Machines/HardLathe.rsi
+    state: icon
+  discipline: Experimental
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - HardLatheMachineCircuitboard
+  position: -1,-1
+  technologyPrerequisites:
+    - BasicRobotics

@@ -1,0 +1,14 @@
+- type: technology
+  id: WeaponProducing
+  name: Производство вооружения
+  icon:
+    sprite: _WackyAdventure/Structures/Machines/weaponlath.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - Weaponlathe
+  technologyPrerequisites:
+  - SmartWeaponry
+  position: 5,2

@@ -2,3 +2,18 @@
   id: AdvMedBed
   recipes:
   - AdvancedmedicalBedCirciutBoard
+
+- type: latheRecipePack
+  id: WeaponLathe
+  recipes:
+  - Weaponlathe
+
+- type: latheRecipePack
+  id: HardLathe
+  recipes:
+  - HardLatheMachineCircuitboard
+
+- type: latheRecipePack
+  id: RedspaceForgeCircuitBoard
+  recipes:
+  - RedspaceForgeCircuitBoard
