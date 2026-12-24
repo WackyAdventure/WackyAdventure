@@ -2,7 +2,6 @@ using System.Numerics;
 using Content.Server.Administration;
 using Content.Server.Decals;
 using Content.Shared.Administration;
-using Content.Shared.Construction.Events;
 using Content.Shared.Damage;
 using Content.Shared.Decals;
 using Content.Shared.Ghost;
@@ -48,8 +47,8 @@ public sealed class InfiniteMazeSystem : EntitySystem
         SubscribeLocalEvent<InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<DidEquipHandEvent>(OnHandChanged);
         SubscribeLocalEvent<DidUnequipHandEvent>(OnHandChanged);
-        SubscribeLocalEvent<DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<EntitySpawningEvent>(OnEntitySpawning);
+        SubscribeLocalEvent<DamageableComponent, DamageChangedEvent>(OnDamageChanged);
+        SubscribeLocalEvent<TransformComponent, ComponentStartup>(OnTransformStartup);
     }
 
     public override void Shutdown()
@@ -215,7 +214,7 @@ public sealed class InfiniteMazeSystem : EntitySystem
             if (HasComp<GhostComponent>(actorUid))
                 continue;
 
-            var localPos = _transform.GetInvWorldMatrix(maze.GridUid).Transform(_transform.GetWorldPosition(xform));
+            var localPos = Vector2.Transform(_transform.GetWorldPosition(xform), _transform.GetInvWorldMatrix(maze.GridUid));
             var chunkCoord = new Vector2i(
                 (int) MathF.Floor(localPos.X / chunkSize),
                 (int) MathF.Floor(localPos.Y / chunkSize));
@@ -365,8 +364,7 @@ public sealed class InfiniteMazeSystem : EntitySystem
 
         var mustHaveAnyExit = coord == Vector2i.Zero;
 
-        var isSpecial = chunkSet.SpecialChunks.Count > 0 && IsSpecialChunkCoord(maze.Seed, coord, chunkSet);
-        var activePool = isSpecial ? chunkSet.SpecialChunks : chunkSet.Chunks;
+        var activePool = chunkSet.Chunks;
 
         var candidates = new List<(ResolvedMazeChunk Chunk, float Weight)>();
         var totalWeight = 0f;
@@ -393,7 +391,7 @@ public sealed class InfiniteMazeSystem : EntitySystem
             }
         }
 
-        if (candidates.Count == 0 && isSpecial)
+//        if (candidates.Count == 0 && isSpecial)
         {
             foreach (var entry in chunkSet.Chunks)
             {
@@ -504,36 +502,16 @@ public sealed class InfiniteMazeSystem : EntitySystem
             MarkModifiedAtEntity(ev.User);
     }
 
-    private void OnDamageChanged(DamageChangedEvent ev)
+     private void OnDamageChanged(EntityUid uid, DamageableComponent component, DamageChangedEvent ev)
     {
         if (ev.Origin != null && HasComp<ActorComponent>(ev.Origin.Value))
-            MarkModifiedAtEntity(ev.Entity);
+            MarkModifiedAtEntity(uid);
     }
 
-    private void OnEntitySpawning(EntitySpawningEvent ev)
+    private void OnTransformStartup(EntityUid uid, TransformComponent component, ComponentStartup args)
     {
         // Если сущность спавнится не самим генератором чанков (например, игрок поставил стену, выкинул предмет или выстрелил)
-        if (!ev.Coordinates.IsValid(EntityManager))
-            return;
-
-        var mapId = _transform.GetMapId(ev.Coordinates);
-        if (!_maps.MapExists(mapId))
-            return;
-
-        var mapUid = _maps.GetMapOrInvalid(mapId);
-        if (!TryComp<InfiniteMazeComponent>(mapUid, out var maze) || maze.IsSpawningChunk)
-            return;
-
-        if (!_prototype.TryIndex(maze.ChunkSet, out var chunkSet))
-            return;
-
-        var localPos = _transform.GetInvWorldMatrix(maze.GridUid).Transform(_transform.ToMapCoordinates(ev.Coordinates).Position);
-        var chunkCoord = new Vector2i(
-            (int) MathF.Floor(localPos.X / chunkSet.ChunkSize),
-            (int) MathF.Floor(localPos.Y / chunkSet.ChunkSize));
-
-        if (maze.LoadedChunks.Contains(chunkCoord))
-            maze.ModifiedChunks.Add(chunkCoord);
+        MarkModifiedAtEntity(uid);
     }
 
     private void MarkModifiedAtEntity(EntityUid target)
@@ -555,7 +533,7 @@ public sealed class InfiniteMazeSystem : EntitySystem
         if (!_prototype.TryIndex(maze.ChunkSet, out var chunkSet))
             return;
 
-        var localPos = _transform.GetInvWorldMatrix(maze.GridUid).Transform(_transform.GetWorldPosition(xform));
+        var localPos = Vector2.Transform(_transform.GetWorldPosition(xform), _transform.GetInvWorldMatrix(maze.GridUid));
         var chunkCoord = new Vector2i(
             (int) MathF.Floor(localPos.X / chunkSet.ChunkSize),
             (int) MathF.Floor(localPos.Y / chunkSet.ChunkSize));
