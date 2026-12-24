@@ -1,0 +1,421 @@
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[musing Content.Shared.[1;31mEntityEffect[ms;
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[musing Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[mpublic sealed partial class AddReagentToBloodSystem : [1;31mEntityEffect[mSystem<BloodstreamComponent, AddReagentToBlood> // TODO Goobstation move this to goobmod
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[m    protected override void Effect(Entity<BloodstreamComponent> entity, ref [1;31mEntityEffect[mEvent<AddReagentToBlood> args)
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[mpublic sealed partial class AddReagentToBlood : [1;31mEntityEffect[mBase<AddReagentToBlood> // TODO Goobstation move this to goobmod
+[35mContent.Shared/EntityEffects/Effects/AddReagentToBlood.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustAlert[1;31mEntityEffect[mSysten : [1;31mEntityEffect[mSystem<AlertsComponent, AdjustAlert>
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<AlertsComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustAlert> args)
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/AdjustAlertEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustAlert : [1;31mEntityEffect[mBase<AdjustAlert>
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class AdjustTemperature[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<TemperatureComponent, AdjustTemperature>
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<TemperatureComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustTemperature> args)
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/AdjustTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class AdjustTemperature : [1;31mEntityEffect[mBase<AdjustTemperature>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class ArtifactDurabilityRestore[1;31mEntityEffect[msSystem : [1;31mEntityEffect[mSystem<XenoArtifactComponent, ArtifactDurabilityRestore>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<XenoArtifactComponent> entity, ref [1;31mEntityEffect[mEvent<ArtifactDurabilityRestore> args)
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class ArtifactUnlock[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<XenoArtifactComponent, ArtifactUnlock>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<XenoArtifactComponent> entity, ref [1;31mEntityEffect[mEvent<ArtifactUnlock> args)
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class ArtifactDurabilityRestore : [1;31mEntityEffect[mBase<ArtifactDurabilityRestore>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class ArtifactUnlock : [1;31mEntityEffect[mBase<ArtifactUnlock>
+[35mContent.Shared/EntityEffects/Effects/ArtifactEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Atmos/CreateGasEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Atmos;
+[35mContent.Shared/EntityEffects/Effects/Atmos/CreateGasEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Atmos/CreateGasEntityEffect.cs[m[36m:[mpublic sealed partial class CreateGas : [1;31mEntityEffect[mBase<CreateGas>
+[35mContent.Shared/EntityEffects/Effects/Atmos/CreateGasEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Atmos;
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Extinguish[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<FlammableComponent, Extinguish>
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<FlammableComponent> entity, ref [1;31mEntityEffect[mEvent<Extinguish> args)
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Extinguish : [1;31mEntityEffect[mBase<Extinguish>
+[35mContent.Shared/EntityEffects/Effects/Atmos/ExtinguishEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Atmos/FlammableEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Atmos;
+[35mContent.Shared/EntityEffects/Effects/Atmos/FlammableEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Atmos/FlammableEntityEffect.cs[m[36m:[mpublic sealed partial class Flammable : [1;31mEntityEffect[mBase<Flammable>
+[35mContent.Shared/EntityEffects/Effects/Atmos/FlammableEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Atmos/IgniteEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Atmos;
+[35mContent.Shared/EntityEffects/Effects/Atmos/IgniteEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Atmos/IgniteEntityEffect.cs[m[36m:[mpublic sealed partial class Ignite : [1;31mEntityEffect[mBase<Ignite>
+[35mContent.Shared/EntityEffects/Effects/Atmos/IgniteEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[mpublic sealed partial class CleanBloodstream[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<BloodstreamComponent, CleanBloodstream>
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<BloodstreamComponent> entity, ref [1;31mEntityEffect[mEvent<CleanBloodstream> args)
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[mpublic sealed partial class CleanBloodstream : [1;31mEntityEffect[mBase<CleanBloodstream>
+[35mContent.Shared/EntityEffects/Effects/Body/CleanBloodstreamEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[mpublic sealed partial class EyeDamage[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, EyeDamage>
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<EyeDamage> args)
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[mpublic sealed partial class EyeDamage : [1;31mEntityEffect[mBase<EyeDamage>
+[35mContent.Shared/EntityEffects/Effects/Body/EyeDamageEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyBleed[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<BloodstreamComponent, ModifyBleed>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<BloodstreamComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyBleed> args)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyBleed : [1;31mEntityEffect[mBase<ModifyBleed>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBleedEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyBloodLevel[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<BloodstreamComponent, ModifyBloodLevel>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<BloodstreamComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyBloodLevel> args)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyBloodLevel : [1;31mEntityEffect[mBase<ModifyBloodLevel>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyBloodLevelEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyLungGas[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<LungComponent, ModifyLungGas>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<LungComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyLungGas> args)
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ModifyLungGasEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyLungGas : [1;31mEntityEffect[mBase<ModifyLungGas>
+[35mContent.Shared/EntityEffects/Effects/Body/OxygenateEntityEffect.cs[m[36m:[m﻿namespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/OxygenateEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/OxygenateEntityEffect.cs[m[36m:[mpublic sealed partial class Oxygenate : [1;31mEntityEffect[mBase<Oxygenate>
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ReduceRotting[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<PerishableComponent, ReduceRotting>
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<PerishableComponent> entity, ref [1;31mEntityEffect[mEvent<ReduceRotting> args)
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ReduceRotting : [1;31mEntityEffect[mBase<ReduceRotting>
+[35mContent.Shared/EntityEffects/Effects/Body/ReduceRottingEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SatiateThirst[1;31mEntityEffect[msSystem : [1;31mEntityEffect[mSystem<ThirstComponent, SatiateThirst>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<ThirstComponent> entity, ref [1;31mEntityEffect[mEvent<SatiateThirst> args)
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SatiateHunger[1;31mEntityEffect[msSystem : [1;31mEntityEffect[mSystem<HungerComponent, SatiateHunger>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<HungerComponent> entity, ref [1;31mEntityEffect[mEvent<SatiateHunger> args)
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m/// A type of <see cref="[1;31mEntityEffect[mBase{T}"/> made for satiation effects.
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[mpublic abstract partial class Satiate<T> : [1;31mEntityEffect[mBase<T> where T : [1;31mEntityEffect[mBase<T>
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/SatiateEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Body;
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Vomit[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, Vomit>
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<Vomit> args)
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Vomit : [1;31mEntityEffect[mBase<Vomit>
+[35mContent.Shared/EntityEffects/Effects/Body/VomitEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/BasePlantAdjustAttributeEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/BasePlantAdjustAttributeEntityEffect.cs[m[36m:[m/// A type of <see cref="[1;31mEntityEffect[mBase{T}"/> which modifies the attribute of a Seed in a PlantHolder.
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/BasePlantAdjustAttributeEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/BasePlantAdjustAttributeEntityEffect.cs[m[36m:[mpublic abstract partial class BasePlantAdjustAttribute<T> : [1;31mEntityEffect[mBase<T> where T : BasePlantAdjustAttribute<T>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/BasePlantAdjustAttributeEntityEffect.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustHealth.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustMutationLevel.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustMutationMod.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustNutrition.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustPests.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustPotency.cs[m[36m:[m﻿namespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustToxins.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustWater.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAdjustWeeds.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantAffectGrowth.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantChangeStat.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantChangeStat.cs[m[36m:[mpublic sealed partial class PlantChangeStat : [1;31mEntityEffect[mBase<PlantChangeStat>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantCryoxadone.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantCryoxadone.cs[m[36m:[mpublic sealed partial class PlantCryoxadone : [1;31mEntityEffect[mBase<PlantCryoxadone>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantCryoxadone.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDestroySeeds.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDestroySeeds.cs[m[36m:[mpublic sealed partial class PlantDestroySeeds : [1;31mEntityEffect[mBase<PlantDestroySeeds>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDestroySeeds.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDiethylamine.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDiethylamine.cs[m[36m:[mpublic sealed partial class PlantDiethylamine : [1;31mEntityEffect[mBase<PlantDiethylamine>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantDiethylamine.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantPhalanximine.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantPhalanximine.cs[m[36m:[mpublic sealed partial class PlantPhalanximine : [1;31mEntityEffect[mBase<PlantPhalanximine>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantPhalanximine.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantRestoreSeeds.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantRestoreSeeds.cs[m[36m:[mpublic sealed partial class PlantRestoreSeeds : [1;31mEntityEffect[mBase<PlantRestoreSeeds>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/PlantRestoreSeeds.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/RobustHarvest.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany.PlantAttributes;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/RobustHarvest.cs[m[36m:[mpublic sealed partial class RobustHarvest : [1;31mEntityEffect[mBase<RobustHarvest>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantAttributes/RobustHarvest.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateChemicalsEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateChemicalsEntityEffect.cs[m[36m:[mpublic sealed partial class PlantMutateChemicals : [1;31mEntityEffect[mBase<PlantMutateChemicals>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateChemicalsEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateGasesEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateGasesEntityEffect.cs[m[36m:[mpublic sealed partial class PlantMutateConsumeGases : [1;31mEntityEffect[mBase<PlantMutateConsumeGases>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateGasesEntityEffect.cs[m[36m:[mpublic sealed partial class PlantMutateExudeGases : [1;31mEntityEffect[mBase<PlantMutateExudeGases>
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateHarvestEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateHarvestEntityEffect.cs[m[36m:[mpublic sealed partial class PlantMutateHarvest : [1;31mEntityEffect[mBase<PlantMutateHarvest>;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateSpeciesChangeEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Botany;
+[35mContent.Shared/EntityEffects/Effects/Botany/PlantMutateSpeciesChangeEntityEffect.cs[m[36m:[mpublic sealed partial class PlantMutateSpeciesChange : [1;31mEntityEffect[mBase<PlantMutateSpeciesChange>;
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Damage;
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class DistributedHealthChange[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<DamageableComponent, DistributedHealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<DamageableComponent> entity, ref [1;31mEntityEffect[mEvent<DistributedHealthChange> args)
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class DistributedHealthChange : [1;31mEntityEffect[mBase<DistributedHealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/DistributedHealthChangeEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[musing Content.Shared._Shitmed.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Damage;
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class EvenHealthChange[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<DamageableComponent, EvenHealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<DamageableComponent> entity, ref [1;31mEntityEffect[mEvent<EvenHealthChange> args)
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class EvenHealthChange : [1;31mEntityEffect[mBase<EvenHealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/EvenHealthChangeEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.Woundmed.cs[m[36m:[musing Content.Shared._Shitmed.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.Woundmed.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Damage;
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Damage;
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class HealthChange[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<DamageableComponent, HealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<DamageableComponent> entity, ref [1;31mEntityEffect[mEvent<HealthChange> args)
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[mpublic sealed partial class HealthChange : [1;31mEntityEffect[mBase<HealthChange>
+[35mContent.Shared/EntityEffects/Effects/Damage/HealthChangeEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Emote[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, Emote>
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<Emote> args)
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Emote : [1;31mEntityEffect[mBase<Emote>
+[35mContent.Shared/EntityEffects/Effects/EmoteEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/BaseSpawnEntityEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.EntitySpawning;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/BaseSpawnEntityEntityEffect.cs[m[36m:[m/// A type of <see cref="[1;31mEntityEffect[mBase{T}"/> for effects that spawn entities by prototype.
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/BaseSpawnEntityEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/BaseSpawnEntityEntityEffect.cs[m[36m:[mpublic abstract partial class BaseSpawnEntity[1;31mEntityEffect[m<T> : [1;31mEntityEffect[mBase<T> where T : BaseSpawnEntity[1;31mEntityEffect[m<T>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/BaseSpawnEntityEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.EntitySpawning;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntity[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<TransformComponent, SpawnEntity>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<TransformComponent> entity, ref [1;31mEntityEffect[mEvent<SpawnEntity> args)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="BaseSpawnEntity[1;31mEntityEffect[m{T}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntity : BaseSpawnEntity[1;31mEntityEffect[m<SpawnEntity>;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.EntitySpawning;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInContainer[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<ContainerManagerComponent, SpawnEntityInContainer>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<ContainerManagerComponent> entity, ref [1;31mEntityEffect[mEvent<SpawnEntityInContainer> args)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="BaseSpawnEntity[1;31mEntityEffect[m{T}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInContainer : BaseSpawnEntity[1;31mEntityEffect[m<SpawnEntityInContainer>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.EntitySpawning;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[m/// Acts like <see cref="SpawnEntity[1;31mEntityEffect[mSystem"/> if it cannot spawn the prototype in the specified container.
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInContainerOrDrop[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<ContainerManagerComponent, SpawnEntityInContainerOrDrop>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<ContainerManagerComponent> entity, ref [1;31mEntityEffect[mEvent<SpawnEntityInContainerOrDrop> args)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="BaseSpawnEntity[1;31mEntityEffect[m{T}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInContainerOrDropEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInContainerOrDrop : BaseSpawnEntity[1;31mEntityEffect[m<SpawnEntityInContainerOrDrop>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.EntitySpawning;
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInInventory[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<InventoryComponent, SpawnEntityInInventory>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<InventoryComponent> entity, ref [1;31mEntityEffect[mEvent<SpawnEntityInInventory> args)
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/EntitySpawning/SpawnEntityInInventoryEntityEffectSystem.cs[m[36m:[mpublic sealed partial class SpawnEntityInInventory : [1;31mEntityEffect[mBase<SpawnEntityInInventory>
+[35mContent.Shared/EntityEffects/Effects/ExplodeEntityEffect.cs[m[36m:[musing Content.Shared.[1;31mEntityEffect[ms.Effects.Transform;
+[35mContent.Shared/EntityEffects/Effects/ExplodeEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/ExplodeEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ExplodeEntityEffect.cs[m[36m:[mpublic sealed partial class Explode : [1;31mEntityEffect[mBase<Explode>
+[35mContent.Shared/EntityEffects/Effects/ExplodeEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Glow[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, Glow>
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<Glow> args)
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/GlowEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Glow : [1;31mEntityEffect[mBase<Glow>
+[35mContent.Shared/EntityEffects/Effects/MakeSentientEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/MakeSentientEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/MakeSentientEntityEffect.cs[m[36m:[mpublic sealed partial class MakeSentient : [1;31mEntityEffect[mBase<MakeSentient>
+[35mContent.Shared/EntityEffects/Effects/MakeSentientEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.MetaData;
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[mpublic sealed partial class DestructibleAct[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, DestructibleAct>
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<DestructibleAct> args)
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[mpublic sealed partial class DestructibleAct : [1;31mEntityEffect[mBase<DestructibleAct>
+[35mContent.Shared/EntityEffects/Effects/MetaData/DestructibleActEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m/// Applies the effect of an <see cref="[1;31mEntityEffect[mPrototype"/>.
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[mpublic sealed partial class NestedEffect : [1;31mEntityEffect[mBase<NestedEffect>
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m    public ProtoId<[1;31mEntityEffect[mPrototype> Proto;
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m            if (effect.[1;31mEntityEffect[mGuidebookText(prototype, entSys) is not { } text)
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[mpublic sealed partial class NestedEffectSystem : [1;31mEntityEffect[mSystem<TransformComponent, NestedEffect>
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m    [Dependency] private Shared[1;31mEntityEffect[msSystem _effects = default!;
+[35mContent.Shared/EntityEffects/Effects/NestedEffects.cs[m[36m:[m    protected override void Effect(Entity<TransformComponent> ent, ref [1;31mEntityEffect[mEvent<NestedEffect> args)
+[35mContent.Shared/EntityEffects/Effects/PolymorphEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/PolymorphEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/PolymorphEntityEffect.cs[m[36m:[mpublic sealed partial class Polymorph : [1;31mEntityEffect[mBase<Polymorph>
+[35mContent.Shared/EntityEffects/Effects/PolymorphEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ResetNarcolepsy[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<NarcolepsyComponent, ResetNarcolepsy>
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<NarcolepsyComponent> entity, ref [1;31mEntityEffect[mEvent<ResetNarcolepsy> args)
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ResetNarcolepsy : [1;31mEntityEffect[mBase<ResetNarcolepsy>
+[35mContent.Shared/EntityEffects/Effects/ResetNarcolepsyEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Slipify[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<FixturesComponent, Slipify>
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<FixturesComponent> entity, ref [1;31mEntityEffect[mEvent<Slipify> args)
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/SlipifyEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Slipify : [1;31mEntityEffect[mBase<Slipify>
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Solution;
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[mpublic sealed class AddReagentToSolution[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionContainerManagerComponent, AddReagentToSolution>
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionContainerManagerComponent> entity, ref [1;31mEntityEffect[mEvent<AddReagentToSolution> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AddReagentToSolution : [1;31mEntityEffect[mBase<AddReagentToSolution>
+[35mContent.Shared/EntityEffects/Effects/Solution/AddReagentToSolutionEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Solution;
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustReagent[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionComponent, AdjustReagent>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustReagent> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustReagent : [1;31mEntityEffect[mBase<AdjustReagent>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Solution;
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustReagentsByGroup[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionComponent, AdjustReagentsByGroup>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustReagentsByGroup> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AdjustReagentsByGroupEntityEffectSystem.cs[m[36m:[mpublic sealed partial class AdjustReagentsByGroup : [1;31mEntityEffect[mBase<AdjustReagentsByGroup>
+[35mContent.Shared/EntityEffects/Effects/Solution/AreaReactionEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Solution;
+[35mContent.Shared/EntityEffects/Effects/Solution/AreaReactionEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/AreaReactionEntityEffect.cs[m[36m:[mpublic sealed partial class AreaReactionEffect : [1;31mEntityEffect[mBase<AreaReactionEffect>
+[35mContent.Shared/EntityEffects/Effects/Solution/AreaReactionEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Solution;
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed class SetSolutionTemperature[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionComponent, SetSolutionTemperature>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionComponent> entity, ref [1;31mEntityEffect[mEvent<SetSolutionTemperature> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class SetSolutionTemperature : [1;31mEntityEffect[mBase<SetSolutionTemperature>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed class AdjustSolutionTemperature[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionComponent, AdjustSolutionTemperature>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustSolutionTemperature> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class AdjustSolutionTemperature : [1;31mEntityEffect[mBase<AdjustSolutionTemperature>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed class AdjustSolutionThermalEnergy[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<SolutionComponent, AdjustSolutionThermalEnergy>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<SolutionComponent> entity, ref [1;31mEntityEffect[mEvent<AdjustSolutionThermalEnergy> args)
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class AdjustSolutionThermalEnergy : [1;31mEntityEffect[mBase<AdjustSolutionThermalEnergy>
+[35mContent.Shared/EntityEffects/Effects/Solution/SolutionTemperatureEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/BaseStatusEffectEntityEffect.cs[m[36m:[m﻿namespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/BaseStatusEffectEntityEffect.cs[m[36m:[mpublic abstract partial class BaseStatus[1;31mEntityEffect[m<T> : [1;31mEntityEffect[mBase<T> where T : BaseStatus[1;31mEntityEffect[m<T>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/BaseStatusEffectEntityEffect.cs[m[36m:[m    /// Is scaled by reagent amount if used with an [1;31mEntityEffect[mReagentArgs.
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Drunk[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, Drunk>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<Drunk> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Drunk : [1;31mEntityEffect[mBase<Drunk>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/DrunkEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Electrocute[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<StatusEffectsComponent, Electrocute>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<StatusEffectsComponent> entity, ref [1;31mEntityEffect[mEvent<Electrocute> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Electrocute : [1;31mEntityEffect[mBase<Electrocute>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ElectrocuteEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[mpublic sealed partial class GenericStatusEffect[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, GenericStatusEffect>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<GenericStatusEffect> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[mpublic sealed partial class GenericStatusEffect : [1;31mEntityEffect[mBase<GenericStatusEffect>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/GenericStatusEffectEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => Loc.GetString(
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Jitter[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<StatusEffectsComponent, Jitter>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<StatusEffectsComponent> entity, ref [1;31mEntityEffect[mEvent<Jitter> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Jitter : [1;31mEntityEffect[mBase<Jitter>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/JitterEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyKnockdown[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<StandingStateComponent, ModifyKnockdown>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<StandingStateComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyKnockdown> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyKnockdown : BaseStatus[1;31mEntityEffect[m<ModifyKnockdown>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyKnockdownEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyParalysis[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, ModifyParalysis>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyParalysis> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyParalysis : BaseStatus[1;31mEntityEffect[m<ModifyParalysis>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyParalysisEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyStatusEffect[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, ModifyStatusEffect>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<ModifyStatusEffect> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[mpublic sealed partial class ModifyStatusEffect : BaseStatus[1;31mEntityEffect[m<ModifyStatusEffect>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/ModifyStatusEffectEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.StatusEffects;
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[mpublic sealed partial class MovementSpeedModifier[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MovementSpeedModifierComponent, MovementSpeedModifier>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MovementSpeedModifierComponent> entity, ref [1;31mEntityEffect[mEvent<MovementSpeedModifier> args)
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[mpublic sealed partial class MovementSpeedModifier : BaseStatus[1;31mEntityEffect[m<MovementSpeedModifier>
+[35mContent.Shared/EntityEffects/Effects/StatusEffects/MovementSpeedModifierEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T, TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Template[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<MetaDataComponent, Template>
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<MetaDataComponent> entity, ref [1;31mEntityEffect[mEvent<Template> args)
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Template : [1;31mEntityEffect[mBase<Template>
+[35mContent.Shared/EntityEffects/Effects/TemplateEntityEffectSystem.cs[m[36m:[m    public override string? [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => null;
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Transform;
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Emp[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<TransformComponent, Emp>
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<TransformComponent> entity, ref [1;31mEntityEffect[mEvent<Emp> args)
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Emp : [1;31mEntityEffect[mBase<Emp>
+[35mContent.Shared/EntityEffects/Effects/Transform/EmpEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Transform/ExplosionEntityEffect.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Transform;
+[35mContent.Shared/EntityEffects/Effects/Transform/ExplosionEntityEffect.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/ExplosionEntityEffect.cs[m[36m:[mpublic sealed partial class Explosion : [1;31mEntityEffect[mBase<Explosion>
+[35mContent.Shared/EntityEffects/Effects/Transform/ExplosionEntityEffect.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Transform;
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Flash[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<TransformComponent, Flash>
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<TransformComponent> entity, ref [1;31mEntityEffect[mEvent<Flash> args)
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[mpublic sealed partial class Flash : [1;31mEntityEffect[mBase<Flash>
+[35mContent.Shared/EntityEffects/Effects/Transform/FlashEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects.Transform;
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T,TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[mpublic sealed partial class PopupMessage[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<TransformComponent, PopupMessage>
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<TransformComponent> entity, ref [1;31mEntityEffect[mEvent<PopupMessage> args)
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/Transform/PopupMessageEntityEffectSystem.cs[m[36m:[mpublic sealed partial class PopupMessage : [1;31mEntityEffect[mBase<PopupMessage>
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T, TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[m/// TODO: This can probably be made into a generic "Clean[1;31mEntityEffect[m" which multiple components listen to...
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[mpublic sealed partial class WashCreamPie[1;31mEntityEffect[mSystem : [1;31mEntityEffect[mSystem<CreamPiedComponent, WashCreamPie>
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[m    protected override void Effect(Entity<CreamPiedComponent> entity, ref [1;31mEntityEffect[mEvent<WashCreamPie> args)
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[mpublic sealed partial class WashCreamPie : [1;31mEntityEffect[mBase<WashCreamPie>
+[35mContent.Shared/EntityEffects/Effects/WashCreamPieEntityEffectSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[mnamespace Content.Shared.[1;31mEntityEffect[ms.Effects;
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T, TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class CauseZombieInfection[1;31mEntityEffect[msSystem : [1;31mEntityEffect[mSystem<MobStateComponent, CauseZombieInfection>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<MobStateComponent> entity, ref [1;31mEntityEffect[mEvent<CauseZombieInfection> args)
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[mSystem{T, TEffect}"/>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class CureZombieInfection[1;31mEntityEffect[msSystem : [1;31mEntityEffect[mSystem<MobStateComponent, CureZombieInfection>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m    protected override void Effect(Entity<MobStateComponent> entity, ref [1;31mEntityEffect[mEvent<CureZombieInfection> args)
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class CauseZombieInfection : [1;31mEntityEffect[mBase<CauseZombieInfection>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m/// <inheritdoc cref="[1;31mEntityEffect[m"/>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[mpublic sealed partial class CureZombieInfection : [1;31mEntityEffect[mBase<CureZombieInfection>
+[35mContent.Shared/EntityEffects/Effects/ZombieEntityEffectsSystem.cs[m[36m:[m    public override string [1;31mEntityEffect[mGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)

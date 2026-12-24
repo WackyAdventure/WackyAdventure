@@ -63,7 +63,7 @@
   price: 0.85 # $85 for 1 unit
 
 - type: material
-  id: Plutonium
+  id: WackyPlutonium
   stackEntity: SheetPlutonium1
   name: плутоний
   icon: { sprite: _WackyAdventure/Objects/Materials/Sheets/other.rsi, state: plutonium }

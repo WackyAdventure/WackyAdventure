@@ -1,6 +1,8 @@
 using Content.Shared.Alert;
 using Content.Shared.Armor;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;

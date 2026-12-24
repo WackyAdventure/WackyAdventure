@@ -264,7 +264,7 @@
       pipe:
         !type:LiquidPipeNode
         nodeGroupID: LiquidPipe
-        pipeDirection: SouthEast
+        pipeDirection: SEBend
         volume: 50
 
 - type: entity

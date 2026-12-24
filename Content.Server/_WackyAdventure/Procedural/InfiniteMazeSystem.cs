@@ -3,6 +3,8 @@ using Content.Server.Administration;
 using Content.Server.Decals;
 using Content.Shared.Administration;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Decals;
 using Content.Shared.Ghost;
 using Content.Shared.Hands;
@@ -48,7 +50,7 @@ public sealed class InfiniteMazeSystem : EntitySystem
         SubscribeLocalEvent<DidEquipHandEvent>(OnHandChanged);
         SubscribeLocalEvent<DidUnequipHandEvent>(OnHandChanged);
         SubscribeLocalEvent<DamageableComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<TransformComponent, ComponentStartup>(OnTransformStartup);
+        SubscribeLocalEvent<MetaDataComponent, ComponentStartup>(OnEntityStartup);
     }
 
     public override void Shutdown()
@@ -508,9 +510,8 @@ public sealed class InfiniteMazeSystem : EntitySystem
             MarkModifiedAtEntity(uid);
     }
 
-    private void OnTransformStartup(EntityUid uid, TransformComponent component, ComponentStartup args)
+    private void OnEntityStartup(EntityUid uid, MetaDataComponent component, ComponentStartup args)
     {
-        // Если сущность спавнится не самим генератором чанков (например, игрок поставил стену, выкинул предмет или выстрелил)
         MarkModifiedAtEntity(uid);
     }
 

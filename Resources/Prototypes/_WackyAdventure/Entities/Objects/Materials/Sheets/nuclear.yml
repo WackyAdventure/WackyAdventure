@@ -10,7 +10,7 @@
   - type: RadiationSource
     intensity: 0.05
   - type: Material
-  - type: Food
+  - type: Edible
     transferAmount: 10
   - type: BadFood
   - type: PhysicalComposition

@@ -55,7 +55,7 @@
   maxCount: 30
 
 - type: stack
-  id: Plutonium
+  id: WackyPlutonium
   name: плутоний
   icon: { sprite: /Textures/_WackyAdventure/Objects/Materials/Sheets/other.rsi, state: plutonium }
   spawn: SheetPlutonium1

@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Goobstation.Shared.LightDetection.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Components;

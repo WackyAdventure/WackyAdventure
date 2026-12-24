@@ -1,6 +1,6 @@
 - type: entity
   id: NukeLathe
-  parent: [BaseLatheLube, BaseSiloUtilizer] # Goob edit
+  parent: BaseLatheLube # Goob edit
   name: ЯдерЛат
   description: Позволяет производить операции с радиоактивными веществами.
   components:
@@ -34,7 +34,7 @@
 
 - type: entity
   id: Weaponlathe
-  parent: [BaseLatheLube, BaseSiloUtilizer] # Goob edit
+  parent: BaseLatheLube # Goob edit
   name: ОружЛат
   description: Высокотехнологичный станок для создания стрелкового оружия.
   components:
@@ -84,7 +84,7 @@
   
 - type: entity
   id: HardLathe
-  parent: [BaseLatheLube, BaseSiloUtilizer] # Goob edit
+  parent: BaseLatheLube # Goob edit
   name: Станция экзокостюмов
   description: Станок для производства скафандров.
   components:
@@ -133,7 +133,7 @@
 
 - type: entity
   id: Crystallathe
-  parent: [BaseLatheLube, BaseSiloUtilizer] # Goob edit
+  parent: BaseLatheLube # Goob edit
   name: СПНК
   description: Станок для производства нестабильный кристаллов, сокращённо СПНК.
   components:
