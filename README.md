@@ -1,10 +1,13 @@
-<p align="center"> <img alt="Space Station 14" width="880" height="300" src="https://raw.githubusercontent.com/space-wizards/asset-dump/de329a7898bb716b9d5ba9a0cd07f38e61f1ed05/github-logo.svg" /></p>
+<p align="center">
+  <img alt="Space Station 14" width="550" height="188" src="https://github.com/Merfitch/WackyAdventure/blob/master/Resources/Textures/Logo/logo-goob.png" />
+  <img alt="Wacky Adventure" width="188" height="188" src="https://raw.githubusercontent.com/Merfitch/WackyAdventure/master/Resources/Textures/Logo/WA-logo-clear.png" />
+</p>
 
-CorvaxGoob - это активно модифицируемый и основывающийся форк от всем изестного репозитория Goob Station, направленный на его перевод и создание собственного контента.
+Wacky Adventure - это форк известного CorvaxGoob со своими уникальными механиками.
 
 ## Ссылки
 
-[Наш Discord](https://discord.station14.ru) | [Наша Вики](https://wiki.station14.ru) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/) | [Клиент без Steam](https://spacestation14.io/about/nightlies/) | [Основной репозиторий](https://github.com/space-wizards/space-station-14) | [Основной репозиторий Goob Station](https://github.com/Goob-Station/Goob-Station)
+[Наш Discord](https://discord.gg/u6Vwm2Yypy) | [Вики Corvax](https://wiki.station14.ru) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/) | [Клиент без Steam](https://spacestation14.io/about/nightlies/) | [Репозиторий Corvax Goob](https://github.com/space-syndicate/Goob-Station) | [Репозиторий Goob Station](https://github.com/Goob-Station/Goob-Station)
 
 ## Документация
 
@@ -15,13 +18,19 @@ CorvaxGoob - это активно модифицируемый и основы�
 Если Вы желаете помочь в улучшении репозитория, решением проблем или создания нового контента, мы рады принять вклад от любого человека. Заходите в Discord, если хотите помочь. Не бойтесь просить о помощи!
 Только убедитесь, что ваши изменения и PRы соответствуют [руководству по контрибьюту](https://docs.spacestation14.com/en/general-development/codebase-info/pull-request-guidelines.html).
 
+## Установите компоненты:
+
+1. [Git](https://git-scm.com/downloads)
+2. [DotNet 9](https://dotnet.microsoft.com/ru-ru/download/dotnet/9.0)
+3. [Python 3.7+](https://www.python.org/downloads)
+
+
 ## Сборка
 
-1. Склонируйте этот репозиторий локально.
-2. Запустите `RUN_THIS.py` для инициализации подмодулей и скачивания движка.
-3. Скачайте Dotnet 9 SDK с официального сайта Microsoft.
-4. Откройте консоль в директории проекта.
-5. Соберите проект с помощью `dotnet build`.
+1. Склонируйте этот репозиторий локально `git clone https://github.com/Merfitch/WackyAdventure.git`.
+2. Переходим в папку репозитория `cd WackyAdventure`.
+3. Запустите `python RUN_THIS.py` для инициализации подмодулей и скачивания движка.
+4. Соберите проект с помощью `dotnet build` или `dotnet build --configuration Release` (при необходимости).
 
 [Более подробная инструкция по запуску проекта.](https://docs.spacestation14.com/en/general-development/setup.html)
 
