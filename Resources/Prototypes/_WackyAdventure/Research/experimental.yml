@@ -2,7 +2,7 @@
   id: BluespaceComponents
   name: research-technology-bluespace-components
   icon:
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _WackyAdventure/Objects/Materials/components.rsi
     state: BSPlate
   discipline: Experimental
   tier: 3
@@ -40,7 +40,7 @@
   id: QuantumComponents
   name: research-technology-quantum-components
   icon:
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _WackyAdventure/Objects/Materials/components.rsi
     state: ElectricMotorT5
   discipline: Experimental
   tier: 3

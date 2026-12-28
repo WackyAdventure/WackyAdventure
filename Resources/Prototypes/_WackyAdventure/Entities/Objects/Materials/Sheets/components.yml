@@ -5,9 +5,9 @@
   components:
   - type: Material
   - type: Sprite
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _WackyAdventure/Objects/Materials/components.rsi
   - type: Item
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _WackyAdventure/Objects/Materials/components.rsi
   - type: Appearance
   - type: Extractable
     grindableSolutionName: steel
