@@ -1,10 +1,3 @@
-// SPDX-FileCopyrightText: 2021 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Voting.Managers;
@@ -78,6 +71,13 @@ namespace Content.Server.Voting
         /// <param name="optionId">The integer ID of the option.</param>
         /// <returns>True if the option ID is valid, false otherwise.</returns>
         bool IsValidOption(int optionId);
+
+        /// <summary>
+        /// Check whether a player is eligible to vote in this vote.
+        /// </summary>
+        /// <param name="session">The player session to check.</param>
+        /// <returns>True if the player is eligible, false otherwise.</returns>
+        bool IsEligible(ICommonSession session);
 
         /// <summary>
         /// Cast a vote for a specific player.

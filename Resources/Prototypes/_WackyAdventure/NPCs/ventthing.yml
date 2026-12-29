@@ -1,0 +1,37 @@
+- type: htnCompound
+  id: VentHandCompound
+  branches:
+    # 1. Возврат в Пасть (если схватили цель ИЛИ попали на свет)
+    - preconditions:
+        - !type:ShouldRetreatPrecondition
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            shutdownState: PlanFinished
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            targetKey: AnchorCoords
+            rangeKey: MeleeRange
+
+    # 2. Если цель УЖЕ найдена и лежит в Blackboard — идём к ней и хватаем!
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: TargetCoords
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            shutdownState: PlanFinished
+            pathfindInPlanning: true
+            removeKeyOnFinish: true
+            targetKey: TargetCoords
+            rangeKey: MeleeRange
+        - !type:HTNPrimitiveTask
+          operator: !type:VentHandGrabOperator
+            targetKey: Target
+
+    # 3. Если цели в Blackboard ещё нет — ищем её и записываем в Target!
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:PickDarkTargetOperator
+            targetKey: Target
+            searchRange: 25

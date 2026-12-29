@@ -269,7 +269,7 @@
     # Sparse vegetation
     - !type:BiomeDecalLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       divisions: 2
       threshold: -0.50
       noise:
@@ -289,7 +289,7 @@
     # Dense, colored grass
     - !type:BiomeDecalLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       divisions: 1
       threshold: -0.35
       noise:
@@ -317,7 +317,7 @@
     # Little bit of white grass
     - !type:BiomeDecalLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       divisions: 1
       threshold: -0.0
       noise:
@@ -343,14 +343,14 @@
         fractalType: FBm
         frequency: 2
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       entities:
         - FloraTreeConifer
         - FloraTreeSnow
     # Snow rock formations
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.30
       noise:
         seed: 0
@@ -366,7 +366,7 @@
     #Ores spawn
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.04
       noise:
         seed: 10
@@ -381,7 +381,7 @@
         - WallRockSnowTin
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.05
       noise:
         seed: 20
@@ -396,7 +396,7 @@
         - WallRockSnowQuartz
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.04
       noise:
         seed: 30
@@ -411,7 +411,7 @@
         - WallRockSnowCoal
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.04
       noise:
         seed: 40
@@ -426,7 +426,7 @@
         - WallRockSnowSalt
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.01
       noise:
         seed: 50
@@ -441,7 +441,7 @@
         - WallRockSnowGold
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.02
       noise:
         seed: 60
@@ -456,7 +456,7 @@
         - WallRockSnowSilver
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.03
       noise:
         seed: 70
@@ -471,7 +471,7 @@
         - WallRockSnowPlasma
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.03
       noise:
         seed: 80
@@ -486,7 +486,7 @@
         - WallRockSnowUranium
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.01
       noise:
         seed: 90
@@ -501,7 +501,7 @@
         - WallRockSnowArtifactFragment
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.005
       noise:
         seed: 100
@@ -516,7 +516,7 @@
         - WallRockSnowDiamond
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
       threshold: -0.03
       noise:
         seed: 100
@@ -561,7 +561,7 @@
     # Liquid plasma.
     - !type:BiomeEntityLayer
       allowedTiles:
-        - FloorPlanetSnow
+        - FloorSnow
         - FloorIce
       threshold: -0.15
       noise:
@@ -579,7 +579,7 @@
       id: Loot
     - !type:BiomeTileLayer
       threshold: -0.7
-      tile: FloorPlanetSnow
+      tile: FloorSnow
       noise:
         seed: 0
         frequency: 0.02

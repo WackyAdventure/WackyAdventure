@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 roles-antag-wizard-name = Wizard
 roles-antag-wizard-description = Cause havoc and destruction to the station.
 
@@ -25,9 +19,6 @@ wizard-role-greeting =
 
 wizard-role-briefing = You are a space wizard. Survive and wreak havoc on the simpletons.
 apprentice-role-briefing = You are a space wizard apprentice. Keep whoever summoned you alive.
-
-admin-verb-make-wizard = Make the target into a wizard.
-admin-verb-text-make-wizard = Make Wizard
 
 wizard-title = Wizard
 wizard-description = A powerful space wizard is visiting the station. Embrace the chaos.

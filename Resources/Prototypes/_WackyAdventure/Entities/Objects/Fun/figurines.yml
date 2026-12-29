@@ -1,8 +1,6 @@
 - type: entity
   parent: BaseFigurine
   id: ToyFigurineMerfitch
-  name: фигурка Merfitch
-  description: Фигурка, изображающая некую важную персону. (Его никто не уважает)
   components:
   - type: Sprite
     state: merfitch

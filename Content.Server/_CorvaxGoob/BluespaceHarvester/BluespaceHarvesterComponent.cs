@@ -101,7 +101,7 @@ public sealed partial class BluespaceHarvesterComponent : Component
     /// Tries once every 1 second, with this chance to create a rift if DangerLimit is exceeded.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float RiftChance = 0.08f;
+    public float RiftChance = 0f;
 
     /// <summary>
     /// Replaces RiftChance when hacked by Emag.
@@ -118,25 +118,25 @@ public sealed partial class BluespaceHarvesterComponent : Component
         new BluespaceHarvesterCategoryInfo
         {
             PrototypeId = "RandomHarvesterBiologicalLoot",
-            Cost = 7500,
+            Cost = 10000,
             Type = BluespaceHarvesterCategory.Biological,
         },
         new BluespaceHarvesterCategoryInfo()
         {
             PrototypeId = "RandomHarvesterTechnologicalLoot",
-            Cost = 10000,
+            Cost = 12500,
             Type = BluespaceHarvesterCategory.Technological,
         },
         new BluespaceHarvesterCategoryInfo
         {
             PrototypeId = "RandomHarvesterIndustrialLoot",
-            Cost = 12500,
+            Cost = 15000,
             Type = BluespaceHarvesterCategory.Industrial,
         },
         new BluespaceHarvesterCategoryInfo()
         {
             PrototypeId = "RandomHarvesterDestructionLoot",
-            Cost = 15000,
+            Cost = 20000,
             Type = BluespaceHarvesterCategory.Destruction,
         },
     };
@@ -160,8 +160,8 @@ public sealed partial class BluespaceHarvesterComponent : Component
     public float DrawRate;
 }
 
-[Serializable]
-public sealed class BluespaceHarvesterTap
+[Serializable, DataDefinition]
+public sealed partial class BluespaceHarvesterTap
 {
     /// <summary>
     /// The minimum level from which Visual is enabled.

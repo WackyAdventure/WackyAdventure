@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking;
 using Content.Shared.Light;
 using Robust.Shared.GameObjects;
 
@@ -9,72 +10,91 @@ public sealed class LightDisablerSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
 
     private readonly Dictionary<EntityUid, float> _originalEnergy = new();
+    private readonly Dictionary<EntityUid, (float TotalPower, float MaxDecay)> _frameSuppression = new();
+    private readonly HashSet<EntityUid> _nearbyBuffer = new();
+    private readonly List<EntityUid> _toRestore = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent ev)
+    {
+        _originalEnergy.Clear();
+        _frameSuppression.Clear();
+    }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var suppressors = new List<(LightDisablerComponent Comp, TransformComponent Xform)>();
+        _frameSuppression.Clear();
+
         var q = EntityQueryEnumerator<LightDisablerComponent, TransformComponent>();
         while (q.MoveNext(out _, out var comp, out var xform))
-            suppressors.Add((comp, xform));
-
-        if (suppressors.Count == 0 && _originalEnergy.Count == 0)
-            return;
-
-        foreach (var (comp, xform) in suppressors)
         {
-            foreach (var entity in _entityLookup.GetEntitiesInRange(xform.Coordinates, comp.Radius))
-            {
+            _nearbyBuffer.Clear();
+            _entityLookup.GetEntitiesInRange(xform.Coordinates, comp.Radius, _nearbyBuffer);
 
+            foreach (var entity in _nearbyBuffer)
+            {
                 if (!_pointLightSystem.TryGetLight(entity, out var light))
                     continue;
+
                 if (!light.Enabled)
                     continue;
-                if (!_originalEnergy.TryGetValue(entity,out var original))
-                {
-                    original = light.Energy;
-                    _originalEnergy[entity] = original;
-                }
 
-                var target = MathF.Max(0f, original - comp.Power);
-                var newEnergy = MathF.Max(target, light.Energy - comp.DecaySpeed * frameTime);
-                _pointLightSystem.SetEnergy(entity, newEnergy, light);
+                if (!_originalEnergy.ContainsKey(entity))
+                    _originalEnergy[entity] = light.Energy;
+
+                if (_frameSuppression.TryGetValue(entity, out var current))
+                {
+                    _frameSuppression[entity] = (
+                        current.TotalPower + comp.Power,
+                        MathF.Max(current.MaxDecay, comp.DecaySpeed)
+                    );
+                }
+                else
+                {
+                    _frameSuppression[entity] = (comp.Power, comp.DecaySpeed);
+                }
             }
         }
 
         if (_originalEnergy.Count == 0)
             return;
 
-        var toRestore = new List<EntityUid>();
-        foreach (var entity in _originalEnergy.Keys)
+        _toRestore.Clear();
+
+        foreach (var (entity, original) in _originalEnergy)
         {
-            if (!TryComp<TransformComponent>(entity, out var lightXform))
+            if (!_pointLightSystem.TryGetLight(entity, out var light))
             {
-                toRestore.Add(entity);
+                _toRestore.Add(entity);
                 continue;
             }
 
-            var stillSuppressed = false;
-            foreach (var (comp, xform) in suppressors)
+            if (_frameSuppression.TryGetValue(entity, out var sup))
             {
-                if (lightXform.Coordinates.TryDistance(EntityManager, xform.Coordinates, out var dist)
-                    && dist <= comp.Radius)
-                {
-                    stillSuppressed = true;
-                    break;
-                }
+                var target = MathF.Max(0f, original - sup.TotalPower);
+                var newEnergy = MathF.Max(target, light.Energy - sup.MaxDecay * frameTime);
+                _pointLightSystem.SetEnergy(entity, newEnergy, light);
             }
+            else
+            {
+                var newEnergy = MathF.Min(original, light.Energy + 2f * frameTime);
+                _pointLightSystem.SetEnergy(entity, newEnergy, light);
 
-            if (!stillSuppressed)
-                toRestore.Add(entity);
+                if (newEnergy >= original)
+                    _toRestore.Add(entity);
+            }
         }
 
-        foreach (var entity in toRestore)
+        foreach (var entity in _toRestore)
         {
-            if (_pointLightSystem.TryGetLight(entity, out var light))
-                _pointLightSystem.SetEnergy(entity, _originalEnergy[entity], light);
-
             _originalEnergy.Remove(entity);
         }
     }

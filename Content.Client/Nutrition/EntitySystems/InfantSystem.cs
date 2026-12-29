@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Nutrition.AnimalHusbandry;
@@ -31,7 +28,7 @@ public sealed class InfantSystem : EntitySystem
         _sprite.SetScale((uid, sprite), component.VisualScale);
     }
 
-    private void OnShutdown(EntityUid uid, InfantComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, InfantComponent component, ref ComponentShutdown args)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;

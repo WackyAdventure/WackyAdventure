@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 AstroDogeDX <48888500+AstroDogeDX@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 marking-ResomiTail = Resomi tail
 marking-ResomiTail-tail = Resomi tail
 marking-ResomiTailFeathers = Tail feathers
@@ -22,3 +16,6 @@ marking-ResomiFluffHead = Resomi head fluff
 marking-ResomiFluffHead-fluff_head = Resomi head fluff
 marking-ResomiFluffHeadUp = Resomi head fluff (up)
 marking-ResomiFluffHeadUp-fluff_head_up = Resomi head fluff (up)
+marking-ResomiFeathersBig = Big tail feathers
+marking-ResomiFluffyChest = Big puffy chest
+marking-ResomiEars = Big ears

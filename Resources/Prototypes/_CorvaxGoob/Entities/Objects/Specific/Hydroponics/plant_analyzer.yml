@@ -12,9 +12,6 @@
       shader: unshaded
   - type: Item
     storedRotation: -90
-  - type: Tag
-    tags:
-    - PlantAnalyzer
   - type: ActivatableUI
     key: enum.PlantAnalyzerUiKey.Key
   - type: UserInterface
@@ -24,6 +21,9 @@
   - type: ItemToggle
     onUse: false
   - type: PlantAnalyzer
+  - type: Tag
+    tags:
+    - PlantAnalyzer
   - type: GuideHelp
     guides:
     - Botany

@@ -1,28 +1,3 @@
-# SPDX-FileCopyrightText: 2024 NULL882 <gost6865@yandex.ru>
-# SPDX-FileCopyrightText: 2024 Remuchi <72476615+Remuchi@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 VMSolidus <evilexecutive@gmail.com>
-# SPDX-FileCopyrightText: 2024 a_person <40855173+a-person5660@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS <deniskaporoshok@gmail.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot02@gmail.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot20@gmail.com>
-# SPDX-FileCopyrightText: 2025 Fishbait <Fishbait@git.ml>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 PunishedJoe <PunishedJoeseph@proton.me>
-# SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Theodore Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 fishbait <gnesse@gmail.com>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: latheRecipe
@@ -134,9 +109,6 @@
     Glass: 300
     Plastic: 200
     Silver: 100
-    ElectricCompT4: 300
-    LaserT2: 300
-    
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -147,9 +119,7 @@
     Plastic: 1000
     Silver: 500
     Gold: 500
-    Glass: 900
-    ElectricCompT4: 400
-    LaserT3: 200
+    Glass: 850
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -161,8 +131,6 @@
     Silver: 800
     Gold: 800
     Glass: 1000
-    ElectricCompT5: 500
-    LaserT3: 500
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -174,9 +142,6 @@
     Silver: 1000
     Gold: 1000
     Glass: 1500
-    ElectricCompT4: 100
-    LaserT3: 400
-    ElectricMotorT3: 100
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -188,9 +153,6 @@
     Silver: 500
     Gold: 500
     Glass: 850
-    LaserT3: 300
-    ElectricCompT4: 400
-    
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -200,8 +162,6 @@
     Steel: 1200
     Plastic: 600
     Gold: 300
-    ElectricCompT3: 100
-    LaserT3: 400
 
 - type: latheRecipe
   parent: BaseWeaponRecipe
@@ -366,9 +326,8 @@
   result: PowerCellIRRevolver
   materials:
     Steel: 200
-    Gold: 100
     Glass: 100
-    Plasma: 100
+    Plasma: 50
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
@@ -406,28 +365,28 @@
   id: PowerCellIRSMG
   result: PowerCellIRSMG
   materials:
-    Steel: 400
-    Gold: 200
+    Steel: 200
+    Gold: 100
     Glass: 200
-    Plasma: 200
+    Plasma: 100
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: PowerCellIonSMG
   result: PowerCellIonSMG
   materials:
-    Steel: 400
-    Gold: 200
+    Steel: 200
+    Gold: 100
     Glass: 200
-    Plasma: 200
+    Plasma: 100
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: PowerCellXraySMG
   result: PowerCellXraySMG
   materials:
-    Steel: 400
-    Gold: 200
+    Steel: 200
+    Gold: 100
     Glass: 200
     Plasma: 200
     Uranium: 200
@@ -437,8 +396,8 @@
   id: PowerCellOverchargedSMG
   result: PowerCellOverchargedSMG
   materials:
-    Steel: 400
-    Gold: 200
+    Steel: 200
+    Gold: 100
     Glass: 400
     Plasma: 1000
 
@@ -447,41 +406,41 @@
   id: PowerCellIRSniper
   result: PowerCellIRSniper
   materials:
-    Steel: 600
-    Gold: 300
-    Glass: 300
-    Plasma: 300
+    Steel: 500
+    Gold: 200
+    Glass: 200
+    Plasma: 200
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: PowerCellIonSniper
   result: PowerCellIonSniper
   materials:
-    Steel: 600
-    Gold: 300
-    Glass: 300
-    Plasma: 300
+    Steel: 500
+    Gold: 200
+    Glass: 200
+    Plasma: 200
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: PowerCellXraySniper
   result: PowerCellXraySniper
   materials:
-    Steel: 600
-    Gold: 300
-    Glass: 300
-    Plasma: 300
-    Uranium: 300
+    Steel: 500
+    Gold: 200
+    Glass: 200
+    Plasma: 200
+    Uranium: 200
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: PowerCellOverchargedSniper
   result: PowerCellOverchargedSniper
   materials:
-    Steel: 600
-    Gold: 300
-    Glass: 600
-    Plasma: 1500
+    Steel: 500
+    Gold: 200
+    Glass: 200
+    Plasma: 1000
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
@@ -531,15 +490,7 @@
     Steel: 400
     Gold: 300
     Glass: 300
-    Plasma: 500
-    Uranium: 300
-
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazinePistolCaselessRifle
-  result: MagazinePistolCaselessRifle
-  materials:
-    Steel: 145
+    Plasma: 1000
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
@@ -686,13 +637,6 @@
     Steel: 400
 
 - type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazineBoxAntiMateriel
-  result: MagazineBoxAntiMateriel
-  materials:
-    Steel: 1500
-
-- type: latheRecipe
   parent: BaseEmptyAmmoRecipe
   id: MagazinePistolHighCapacityEmpty
   result: MagazinePistolHighCapacityEmpty
@@ -717,7 +661,7 @@
     Plasma: 500
     Uranium: 400
     BSCrystal: 100
-    
+
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MilitaryPowerCellBluespaceLMG
@@ -771,6 +715,19 @@
   completetime: 4
 
 - type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  icon: { sprite: Objects/Misc/module.rsi, state: cpu_security }
+  id: CriminalRecordsComputerCircuitboard
+  result: CriminalRecordsComputerCircuitboard
+  completetime: 4
+
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  icon: { sprite: Objects/Misc/module.rsi, state: cpu_security }
+  id: WeaponEnergyTurretSecurityMachineCircuitboard
+  result: WeaponEnergyTurretSecurityMachineCircuitboard
+
+- type: latheRecipe
   id: ClothingMaskMuzzleSecure
   result: ClothingMaskMuzzleSecure
   completetime: 4
@@ -788,4 +745,3 @@
     Plastic: 250
     Cloth: 200
 
-  

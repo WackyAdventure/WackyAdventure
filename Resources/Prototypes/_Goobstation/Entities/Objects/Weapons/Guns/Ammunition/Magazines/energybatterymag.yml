@@ -1,8 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot02@gmail.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot20@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -31,7 +26,7 @@
     layers:
     - state: erifle_lethal
       map: [ "enum.GunVisualLayers.Base" ]
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: RifleBulletEnergyGunLethal
     fireCost: 50
 
@@ -45,9 +40,9 @@
     layers:
     - state: erifle_disabler
       map: [ "enum.GunVisualLayers.Base" ]
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: RifleBulletEnergyGunDisabler
-    fireCost: 50
+    fireCost: 25 # only real magfed with disabler bolts
 
 - type: entity
   id: EnergyMagRifleIon
@@ -59,7 +54,7 @@
     layers:
     - state: erifle_ion
       map: [ "enum.GunVisualLayers.Base" ]
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: RifleBulletEnergyGunIon
     fireCost: 50
 
@@ -67,12 +62,15 @@
   id: EnergyMagRifleOverchargeLethal
   parent: [ EnergyRifleMagBase, BaseSecurityContraband ]
   name: energy rifle magazine (overcharge)
-  description: The power converter on this magazine has been modified to shot even more powerfull bolt in exchanged of more power consumption.
+  description: The power converter on this magazine has been modified to shot even more powerfull bolt in exchange for more power consumption.
   components:
   - type: Sprite
     layers:
     - state: erifle_overcharge
       map: [ "enum.GunVisualLayers.Base" ]
-  - type: ProjectileBatteryAmmoProvider
+  - type: Battery
+    maxCharge: 2000
+    startingCharge: 2000
+  - type: BatteryAmmoProvider
     proto: RifleBulletEnergyGunOverchargeLethal
-    fireCost: 66 #15 shot hopefully
+    fireCost: 100 #consistency with new magfeds

@@ -1,17 +1,23 @@
-using Content.Shared.DoAfter;
+using System.Linq;
 using Content.Shared.Ensnaring;
 using Content.Shared.Ensnaring.Components;
+using Content.Shared.EntityTable;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Trigger;
+using Robust.Shared.Network;
+using Robust.Shared.Random;
 
 namespace Content.Goobstation.Shared.Trigger;
 
-public sealed class GoobTriggerSystem : EntitySystem
+public sealed partial class GoobTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedEnsnareableSystem _snare = default!;
-
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedEnsnareableSystem _snare = default!;
+    [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -19,6 +25,9 @@ public sealed class GoobTriggerSystem : EntitySystem
 
         SubscribeLocalEvent<ParalyzePullerOnTriggerComponent, TriggerEvent>(OnParalyzeTrigger);
         SubscribeLocalEvent<RemoveSnareOnTriggerComponent, TriggerEvent>(OnSnareTrigger);
+        SubscribeLocalEvent<SpawnTableOnTriggerComponent, TriggerEvent>(OnSpawnerTrigger);
+        SubscribeLocalEvent<TriggerCounterComponent, TriggerEvent>(OnTriggerCounter);
+        SubscribeLocalEvent<TriggerCounterLimitComponent, AttemptTriggerEvent>(OnTriggerLimitCounter);
     }
 
     private void OnSnareTrigger(Entity<RemoveSnareOnTriggerComponent> ent, ref TriggerEvent args)
@@ -55,5 +64,72 @@ public sealed class GoobTriggerSystem : EntitySystem
 
         _stun.TryUpdateParalyzeDuration(pullable.Puller.Value, TimeSpan.FromSeconds(5));
         args.Handled = true;
+    }
+
+    private void OnSpawnerTrigger(Entity<SpawnTableOnTriggerComponent> ent, ref TriggerEvent args)
+    {
+        var target = ent.Comp.TargetUser ? args.User : ent.Owner;
+        if (target == null)
+            return;
+
+        var xform = Transform(target.Value);
+        var spawns = _entityTable.GetSpawns(ent.Comp.Table, _random.GetRandom()).ToList();
+
+        if (ent.Comp.UseMapCoords)
+        {
+            var mapCoords = _transform.GetMapCoordinates(target.Value, xform);
+            if (ent.Comp.Predicted)
+            {
+                foreach (var spawn in spawns)
+                {
+                    EntityManager.PredictedSpawn(spawn, mapCoords);
+                }
+            }
+            else if (_net.IsServer)
+            {
+                foreach (var spawn in spawns)
+                {
+                    Spawn(spawn, mapCoords);
+                }
+            }
+        }
+        else
+        {
+            var coords = xform.Coordinates;
+            if (!coords.IsValid(EntityManager))
+                return;
+
+            if (ent.Comp.Predicted)
+            {
+                foreach (var spawn in spawns)
+                {
+                    PredictedSpawnAttachedTo(spawn, coords);
+                }
+            }
+            else if (_net.IsServer)
+            {
+                foreach (var spawn in spawns)
+                {
+                    SpawnAttachedTo(spawn, coords);
+                }
+            }
+        }
+    }
+
+    private void OnTriggerCounter(Entity<TriggerCounterComponent> ent, ref TriggerEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        ent.Comp.Count++;
+    }
+
+    private void OnTriggerLimitCounter(Entity<TriggerCounterLimitComponent> ent, ref AttemptTriggerEvent args)
+    {
+        if (!TryComp(ent.Owner, out TriggerCounterComponent? comp))
+            return;
+
+        if (comp.Count >= ent.Comp.MaxCount)
+            args.Cancelled = true;
     }
 }

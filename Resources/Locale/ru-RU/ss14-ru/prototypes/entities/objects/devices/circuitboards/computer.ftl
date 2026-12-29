@@ -64,7 +64,7 @@ ent-CommsComputerCircuitboard = консоль связи (консольная 
     .desc = Консольная плата для консоли связи.
 ent-SyndicateCommsComputerCircuitboard = консоль связи Синдиката (консольная плата)
     .desc = Консольная плата для консоли связи Синдиката.
-ent-CentcommCommsComputerCircuitboard = консоль связи Центрального командования (консольная плата)
+ent-CentcommCommsComputerCircuitboard = консоль связи ЦК(консольная плата)
     .desc = Консольная плата для консоли связи Центрального командования.
 ent-RadarConsoleCircuitboard = консоль сканера массы (консольная плата)
     .desc = { ent-BaseComputerCircuitboard.desc }
@@ -94,3 +94,12 @@ ent-RoboticsConsoleCircuitboard = консоль управления робот
     .desc = Консольная плата для консоли управления робототехникой.
 ent-StationAiUploadCircuitboard = консоль загрузки ИИ (консольная плата)
     .desc = Консольная плата для консоли загрузки ИИ.
+
+ent-XenoborgCameraMonitorCircuitboard = монитор камер ксеноборгов (консольная плата)
+    .desc = Консольная плата для монитора камер ксеноборгов.
+
+ent-WizardCommsComputerCircuitboard = консоль связи волшебника (консольная плата)
+    .desc = Консольная плата для консоли связи волшебника.
+
+ent-StationAiFixerCircuitboard = консоль восстановления ИИ (консольная плата)
+    .desc = Консольная плата для консоли восстановления ИИ.

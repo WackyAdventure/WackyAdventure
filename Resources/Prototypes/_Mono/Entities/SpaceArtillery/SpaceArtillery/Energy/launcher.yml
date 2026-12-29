@@ -6,6 +6,10 @@
   parent: BallisticArtillery
   description: Launches EMP projectiles at ships. Can be remotely activated, or linked up to a GCS.
   components:
+  # CorvaxGoob-ShuttleGuns-Rebalance-Start
+  - type: ApcPowerReceiver
+    powerLoad: 2005
+  # CorvaxGoob-ShuttleGuns-Rebalance-End
   - type: StaticPrice
     price: 5000
   - type: Sprite
@@ -28,14 +32,13 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: BatterySelfRecharger #CorvaxGoob-ShuttleGuns-Rebalance
-    autoRecharge: true
     autoRechargeRate: 1
   - type: SpaceArtillery
     powerChargeRate: 5 #CorvaxGoob-ShuttleGuns-Rebalance
     powerUsePassive: 2000
     powerUseActive: 0
   - type: Actions
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: ShipRubiconProjectile
     fireCost: 400
   - type: Destructible
@@ -71,6 +74,10 @@
   parent: BallisticArtillery
   description: Launches magnetically contained balls of plasma at targets. Can be remotely activated, or linked up to a GCS.
   components:
+  # CorvaxGoob-ShuttleGuns-Rebalance-Start
+  - type: ApcPowerReceiver
+    powerLoad: 205
+  # CorvaxGoob-ShuttleGuns-Rebalance-End
   - type: StaticPrice
     price: 2500
   - type: Sprite
@@ -93,14 +100,13 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: BatterySelfRecharger #CorvaxGoob-ShuttleGuns-Rebalance
-    autoRecharge: true
     autoRechargeRate: 0
   - type: SpaceArtillery
     powerChargeRate: 80 #CorvaxGoob-ShuttleGuns-Rebalance
     powerUsePassive: 125 #CorvaxGoob-ShuttleGuns-Rebalance
     powerUseActive: 0
   - type: Actions
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: ShipMediumPlasmaProjectile
     fireCost: 1000
   - type: Destructible
@@ -136,6 +142,10 @@
   parent: BallisticArtilleryUnanchorable
   description: Aetherion Dynamics Weapons Development Branch's most iconic product. Ionized gas projectiles will melt through anything you put in front of them. Can be remotely activated, or linked up to a GCS.
   components:
+  # CorvaxGoob-ShuttleGuns-Rebalance-Start
+  - type: ApcPowerReceiver
+    powerLoad: 20100
+  # CorvaxGoob-ShuttleGuns-Rebalance-End
   - type: StaticPrice
     price: 20000
   - type: Sprite
@@ -164,14 +174,13 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
   - type: BatterySelfRecharger #CorvaxGoob-ShuttleGuns-Rebalance
-    autoRecharge: true
     autoRechargeRate: 100
   - type: SpaceArtillery
     powerChargeRate: 100 #CorvaxGoob-ShuttleGuns-Rebalance
     powerUsePassive: 20000
     powerUseActive: 0
   - type: Actions
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: ShipDymereProjectile
     fireCost: 20000
   - type: RadarBlip

@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 alerts-changeling-chemicals-name = Chemicals
 alerts-changeling-chemicals-desc = Spend chemicals to use your abilities. Slowly regenerates.
 
@@ -24,6 +16,10 @@ alerts-changeling-adrenaline-desc =
 alerts-changeling-panacea-name = Anatomic Panacea
 alerts-changeling-panacea-desc =
     Non-physical damage is being healed! Illness, chemicals and the influence of drugs are being cleansed. [color=red]Effects will cease while on fire or dead.[/color]
+
+alerts-changeling-darkadapt-name = Darkness Adaption
+alerts-changeling-darkadapt-desc =
+    Our body is adjusted to the shroud of darkness. [color=yellow]Chemical regeneration is decreased by 15%[/color]. [color=red]Effects will cease while on fire.[/color]
 
 alerts-changeling-voidadapt-name = Void Adaption
 alerts-changeling-voidadapt-desc =

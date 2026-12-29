@@ -1,13 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 # Abilities
 changeling-biomass-deficit = Not enough biomass!
 changeling-chemicals-deficit = Not enough chemicals!
@@ -89,6 +79,9 @@ changeling-adrenaline = We inject highly potent adrenaline into our body.
 changeling-chameleon-start = Our body starts to become translucent.
 changeling-chameleon-end = Our body loses its translucency.
 changeling-chameleon-fire = Our translucency is lost as the flames burn us!
+
+changeling-darkadapt-active = We prepare to adjust to the dark.
+changeling-darkadapt-inactive = We stop preparing for the dark.
 
 changeling-voidadapt-lowpressure-start = We adapt to the surrounding low pressure.
 changeling-voidadapt-lowpressure-end = The surrounding pressure is no longer low. We cast off our adaption.

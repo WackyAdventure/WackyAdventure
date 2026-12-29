@@ -1,8 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -54,7 +49,7 @@ public sealed class FreezeContactsSystem : EntitySystem
         SubscribeLocalEvent<FrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<FrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<FrozenComponent, ComponentStartup>(MoveUpdate);
-        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>(MoveUpdate);
+        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FrozenComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<FrozenComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<FrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
@@ -119,6 +114,11 @@ public sealed class FreezeContactsSystem : EntitySystem
     private void MoveUpdate(EntityUid uid, FrozenComponent component, EntityEventArgs args)
     {
         _blocker.UpdateCanMove(uid);
+    }
+
+    private void OnShutdown(Entity<FrozenComponent> ent, ref ComponentShutdown args)
+    {
+        _blocker.UpdateCanMove(ent);
     }
 
     private void OnInteractAttempt(Entity<FrozenComponent> ent, ref InteractionAttemptEvent args)

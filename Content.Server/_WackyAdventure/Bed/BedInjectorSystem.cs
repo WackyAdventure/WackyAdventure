@@ -1,73 +1,66 @@
-using System.Threading;
-using System.Threading.Tasks;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Robust.Shared.GameObjects;
-using Robust.Shared.IoC;
-using Robust.Shared.Log;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Server._WackyAdventure.Bed;
+
 public sealed class BedInjectorSystem : EntitySystem
 {
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<BedInjectorComponent, StrappedEvent>(OnStrapped);
         SubscribeLocalEvent<BedInjectorComponent, UnstrappedEvent>(OnUnstrapped);
+        SubscribeLocalEvent<BedInjectorComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnStrapped(EntityUid uid, BedInjectorComponent component, StrappedEvent args)
+    private void OnStrapped(EntityUid uid, BedInjectorComponent component, ref StrappedEvent args)
     {
-        EntityUid target = args.Buckle;
-//        Logger.InfoS("SleepBed", $"Кто-то пристегнулся к кровати! Цель: {target}");
-
-        // Отменяем старый токен, если вдруг остался
-        component.CancelToken?.Cancel();
-        component.CancelToken = new CancellationTokenSource();
-        var token = component.CancelToken.Token;
-
-        // Запускаем асинхронный цикл впрыска каждую 1 секунду
-        _ = InjectLoopAsync(uid, target, component, token);
+        component.Target = args.Buckle;
+        component.NextInjectTime = _timing.CurTime + component.Interval;
     }
 
-    private void OnUnstrapped(EntityUid uid, BedInjectorComponent component, UnstrappedEvent args)
+    private void OnUnstrapped(EntityUid uid, BedInjectorComponent component, ref UnstrappedEvent args)
     {
-//        Logger.InfoS("SleepBed", "Кто-то встал с кровати.");
-        // Останавливаем таймер впрыска
-        component.CancelToken?.Cancel();
-        component.CancelToken = null;
+        component.Target = null;
     }
 
-    private async Task InjectLoopAsync(EntityUid bedUid, EntityUid target, BedInjectorComponent component, CancellationToken token)
+    private void OnShutdown(EntityUid uid, BedInjectorComponent component, ComponentShutdown args)
     {
-        try
+        component.Target = null;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var curTime = _timing.CurTime;
+        var query = EntityQueryEnumerator<BedInjectorComponent>();
+
+        while (query.MoveNext(out _, out var comp))
         {
-            while (!token.IsCancellationRequested)
+            if (comp.Target is not { } target)
+                continue;
+
+            if (Deleted(target))
             {
-                await Task.Delay(1000, token);
-
-                if (token.IsCancellationRequested)
-                    break;
-
-                if (Deleted(bedUid) || Deleted(target))
-                    break;
-
-                if (_solutionContainer.TryGetInjectableSolution(target, out var solEnt, out var solution))
-                {
-                    var success = _solutionContainer.TryAddReagent(solEnt.Value, component.Reagent, component.Amount);
-//                    Logger.InfoS("SleepBed", $"Периодическая инъекция '{component.Reagent}' ({component.Amount}) для {target}: {success}");
-                }
-                else
-                {
-//                    Logger.ErrorS("SleepBed", $"У цели {target} нет доступного для инъекций раствора!");
-                }
+                comp.Target = null;
+                continue;
             }
-        }
-        catch (TaskCanceledException)
-        {
-            // Штатное завершение при вставании
+
+            if (curTime < comp.NextInjectTime)
+                continue;
+
+            comp.NextInjectTime = curTime + comp.Interval;
+
+            if (_solutionContainer.TryGetInjectableSolution(target, out var solEnt, out _))
+            {
+                _solutionContainer.TryAddReagent(solEnt.Value, comp.Reagent, comp.Amount);
+            }
         }
     }
 }

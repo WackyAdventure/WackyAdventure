@@ -1,13 +1,10 @@
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.DoAfter;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Ensnaring.Components;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
@@ -19,7 +16,7 @@ public sealed partial class CombatDoAfterSystem
     private void InitializeTriggers()
     {
         SubscribeLocalEvent<CombatDoAfterComponent, MeleeHitEvent>(OnHit);
-        SubscribeLocalEvent<CombatDoAfterComponent, ThrownEvent>(OnThrow);
+        SubscribeLocalEvent<CombatDoAfterComponent, ThrowEvent>(OnThrow);
 
         SubscribeLocalEvent<InjectorComponent, CombatSyringeTriggerEvent>(OnCombatSyringeHit);
         SubscribeLocalEvent<EnsnaringComponent, CombatDoAfterThrownEvent>(OnEnsnaringThrow);
@@ -77,7 +74,7 @@ public sealed partial class CombatDoAfterSystem
         QueueDel(ent);
     }
 
-    private void OnThrow(Entity<CombatDoAfterComponent> ent, ref ThrownEvent args)
+    private void OnThrow(Entity<CombatDoAfterComponent> ent, ref ThrowEvent args)
     {
         if (args.User == null)
             return;

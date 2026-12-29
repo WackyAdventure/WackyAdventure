@@ -1,106 +1,8 @@
-// SPDX-FileCopyrightText: 2022 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2022 Marat Gadzhiev <15rinkashikachi15@gmail.com>
-// SPDX-FileCopyrightText: 2023 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Checkraze <71046427+Cheackraze@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 ElectroJr <leonsfriedrich@gmail.com>
-// SPDX-FileCopyrightText: 2023 Julian Giebel <juliangiebel@live.de>
-// SPDX-FileCopyrightText: 2023 Tom Leys <tom@crump-leys.com>
-// SPDX-FileCopyrightText: 2023 Visne <39844191+Visne@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 eoineoineoin <eoin.mcloughlin+gh@gmail.com>
-// SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Alzore <140123969+Blackern5000@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Andrew <blackledgecreates@gmail.com>
-// SPDX-FileCopyrightText: 2024 Brandon Hu <103440971+Brandon-Huu@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 CaasGit <87243814+CaasGit@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Cojoke <83733158+Cojoke-dot@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ed <96445749+TheShuEd@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Emisse <99158783+Emisse@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 EmoGarbage404 <retron404@gmail.com>
-// SPDX-FileCopyrightText: 2024 Eoin Mcloughlin <helloworld@eoinrul.es>
-// SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Fildrance <fildrance@gmail.com>
-// SPDX-FileCopyrightText: 2024 Flareguy <78941145+Flareguy@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Flesh <62557990+PolterTzi@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Hrosts <35345601+Hrosts@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 IProduceWidgets <107586145+IProduceWidgets@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ian <ignaz.k@live.de>
-// SPDX-FileCopyrightText: 2024 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Joel Zimmerman <JoelZimmerman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 JustCone <141039037+JustCone14@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Killerqu00 <47712032+Killerqu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ko4ergaPunk <62609550+Ko4ergaPunk@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Kukutis96513 <146854220+Kukutis96513@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Lye <128915833+Lyroth001@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 MerrytheManokit <167581110+MerrytheManokit@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Mervill <mervills.email@gmail.com>
-// SPDX-FileCopyrightText: 2024 Mr. 27 <45323883+Dutch-VanDerLinde@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 MureixloI <132683811+MureixloI@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 NakataRin <45946146+NakataRin@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 OrangeMoronage9622 <whyteterry0092@gmail.com>
-// SPDX-FileCopyrightText: 2024 PJBot <pieterjan.briers+bot@gmail.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Preston Smith <92108534+thetolbean@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Psychpsyo <60073468+Psychpsyo@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Repo <47093363+Titian3@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 RiceMar1244 <138547931+RiceMar1244@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 ShadowCommander <10494922+ShadowCommander@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Simon <63975668+Simyon264@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Stalen <33173619+stalengd@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 TakoDragon <69509841+BackeTako@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-// SPDX-FileCopyrightText: 2024 Thomas <87614336+Aeshus@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 TsjipTsjip <19798667+TsjipTsjip@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Unkn0wn_Gh0st <shadowstalkermll@gmail.com>
-// SPDX-FileCopyrightText: 2024 Vasilis <vasilis@pikachu.systems>
-// SPDX-FileCopyrightText: 2024 Vigers Ray <60344369+VigersRay@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 beck-thompson <107373427+beck-thompson@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deathride58 <deathride58@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2024 dffdff2423 <dffdff2423@gmail.com>
-// SPDX-FileCopyrightText: 2024 eoineoineoin <github@eoinrul.es>
-// SPDX-FileCopyrightText: 2024 foboscheshir <156405958+foboscheshir@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 icekot8 <93311212+icekot8@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 lzk <124214523+lzk228@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 nikthechampiongr <32041239+nikthechampiongr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 pa.pecherskij <pa.pecherskij@interfax.ru>
-// SPDX-FileCopyrightText: 2024 plykiya <plykiya@protonmail.com>
-// SPDX-FileCopyrightText: 2024 saintmuntzer <47153094+saintmuntzer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 shamp <140359015+shampunj@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 strO0pwafel <153459934+strO0pwafel@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 stroopwafel <j.o.luijkx@student.tudelft.nl>
-// SPDX-FileCopyrightText: 2024 themias <89101928+themias@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 to4no_fix <156101927+chavonadelal@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 voidnull000 <18663194+voidnull000@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 wafehling <wafehling@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 Milon <milonpl.git@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 Plykiya <58439124+Plykiya@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 ScarKy0 <106310278+ScarKy0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2025 amogus <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 pathetic meowmeow <uhhadd@gmail.com>
-// SPDX-FileCopyrightText: 2025 whateverusername0 <whateveremail>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Pirates;
 using Content.Server.Access.Systems;
+using Content.Goobstation.Common.AlmanacBlade; // Goobstation
 using Content.Server.Cargo.Components;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Cargo;
@@ -108,8 +10,10 @@ using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Events;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Containers; // CorvaxGoob-CargoFeatures
 using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
+using Content.Shared.EntityTable; // CorvaxGoob-CargoFeatures
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
@@ -119,8 +23,8 @@ using Content.Shared.Prototypes;
 using Content.Shared.Station.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
+using Content.Shared.Storage.EntitySystems; // CorvaxGoob-CargoFeatures
 using JetBrains.Annotations;
-using Microsoft.CodeAnalysis;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -139,6 +43,7 @@ namespace Content.Server.Cargo.Systems
         // CorvaxGoob-CargoFeatures-Start
         [Dependency] private readonly IdCardSystem _idCard = default!;
         [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
+        [Dependency] private readonly EntityTableSystem _entityTable = default!;
         // CorvaxGoob-CargoFeatures-End
 
         [Dependency] private readonly StorageSystem _storage = default!;
@@ -180,7 +85,7 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(ent);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (!OnSameMap(ent.Owner, stationUid) || !TryGetOrderDatabase(stationUid, out var orderDatabase))
                 return;
 
             if (!_protoMan.TryIndex(slip.Product, out var product))
@@ -293,7 +198,8 @@ namespace Content.Server.Cargo.Systems
             var station = _station.GetOwningStation(uid);
 
             // No station to deduct from.
-            if (!TryComp(station, out StationBankAccountComponent? bank) ||
+            if (!OnSameMap(uid, station) ||
+                !TryComp(station, out StationBankAccountComponent? bank) ||
                 !TryComp(station, out StationDataComponent? stationData) ||
                 !TryGetOrderDatabase(station, out var orderDatabase))
             {
@@ -304,7 +210,7 @@ namespace Content.Server.Cargo.Systems
 
             // Find our order again. It might have been dispatched or approved already
             var order = orderDatabase.Orders[component.Account].Find(order => args.OrderId == order.OrderId && !order.Approved);
-            if (order == null || !_protoMan.TryIndex(order.Account, out var account))
+            if (order == null || !_protoMan.Resolve(order.Account, out var account))
             {
                 return;
             }
@@ -486,6 +392,14 @@ namespace Content.Server.Cargo.Systems
             }
         }
 
+        private bool OnSameMap(EntityUid uid, EntityUid? station)
+        {
+            if (station is null || _station.GetLargestGrid(station.Value) is not { } stationGrid)
+                return false;
+
+            return Transform(stationGrid).MapID == Transform(uid).MapID;
+        }
+
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
             var station = _station.GetOwningStation(uid);
@@ -493,7 +407,7 @@ namespace Content.Server.Cargo.Systems
             if (component.Mode != CargoOrderConsoleMode.DirectOrder)
                 return;
 
-            if (!TryGetOrderDatabase(station, out var orderDatabase))
+            if (!OnSameMap(uid, station) || !TryGetOrderDatabase(station, out var orderDatabase))
                 return;
 
             RemoveOrder(station.Value, component.Account, args.OrderId, orderDatabase);
@@ -501,7 +415,7 @@ namespace Content.Server.Cargo.Systems
 
         private void OnAddOrderMessageSlipPrinter(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleAddOrderMessage args, CargoProductPrototype product, string requester) // CorvaxGoob-CargoFeatures : Добавлено арг requester
         {
-            if (!_protoMan.TryIndex(component.Account, out var account))
+            if (!_protoMan.Resolve(component.Account, out var account))
                 return;
 
             if (Timing.CurTime < component.NextPrintTime)
@@ -520,9 +434,9 @@ namespace Content.Server.Cargo.Systems
                 ("unit", product.Cost),
                 ("amount", args.Amount),
                 ("cost", product.Cost * args.Amount + (args.SecuredDelivery ? component.SecureOrderCost : 0)), // CorvaxGoob-CargoFeatures-Start : доп.цена
-                ("orderer", requester),
-                ("destination", args.DeliveryDestination ?? Loc.GetString("cargo-console-paper-delivery-destination-default")),
-                ("note", args.Note ?? Loc.GetString("cargo-console-paper-note-default")))); // CorvaxGoob-CargoFeatures-End
+                ("orderer", FormattedMessage.EscapeText(requester)),
+                ("destination", FormattedMessage.EscapeText(args.DeliveryDestination ?? Loc.GetString("cargo-console-paper-delivery-destination-default"))),
+                ("note", FormattedMessage.EscapeText(args.Note ?? Loc.GetString("cargo-console-paper-note-default"))))); // CorvaxGoob-CargoFeatures-End
             _paperSystem.SetContent((label, paper), msg.ToMarkup());
 
             var slip = EnsureComp<CargoSlipComponent>(label);
@@ -549,7 +463,7 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(uid);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (!OnSameMap(uid, stationUid) || !TryGetOrderDatabase(stationUid, out var orderDatabase))
                 return;
 
             if (!TryComp<StationBankAccountComponent>(stationUid, out var bank))
@@ -824,7 +738,7 @@ namespace Content.Server.Cargo.Systems
         /// Fulfills the specified cargo order and spawns paper attached to it.
         /// </summary>
         /// CorvaxGoob-CargoFeatures : Новые аргументы функции для работы с оптовыми заказами
-        private bool FulfillOrder(CargoOrderData order, ProtoId<CargoAccountPrototype> account, EntityCoordinates spawn, string? paperProto, out EntityUid? nextCrate, out List<string>? excessItemsOut, EntityUid? previousCrate = null, List<string>? excessItemsIn = null)
+        private bool FulfillOrder(CargoOrderData order, ProtoId<CargoAccountPrototype> account, EntityCoordinates spawn, string? paperProto, out EntityUid? nextCrate, out List<string>? excessItemsOut, EntityUid? previousCrate = null, List<string>? excessItemsIn = null, bool addOrderContents = true)
         {
             // Create the item itself
             EntityUid? item = null;
@@ -839,11 +753,14 @@ namespace Content.Server.Cargo.Systems
                 return false;
 
             var productProto = _protoMan.Index<EntityPrototype>(order.ProductId);
+            var orderContents = addOrderContents
+                ? GetBulkOrderContents(productProto)
+                : new List<string>();
 
             if (previousCrate is not null) // Если указан ящик который будет заполняться
                 item = previousCrate;
             else if (order.SecuredDelivery && accountProto.SecureCratePrototype is not null // Если поставлена галочка на защиту заказа
-                && (productProto.TryGetComponent<ItemComponent>(out var itemComponent) || productProto.HasComponent<EntityStorageComponent>())) // и может ли этот заказ быть помещен в ящик?
+                && (productProto.TryGetComponent<ItemComponent>(out var itemComponent, Factory) || productProto.HasComponent<EntityStorageComponent>())) // и может ли этот заказ быть помещен в ящик?
             {
                 item = Spawn(accountProto.SecureCratePrototype, spawn);
 
@@ -855,34 +772,32 @@ namespace Content.Server.Cargo.Systems
                 item = EntityManager.CreateEntityUninitialized(productProto.ID, spawn);
 
                 // Очистить автозаполнение при спавне для пополнения содержимого саморучно в коде снизу
-                RemComp<StorageFillComponent>(item.Value);
+                if (orderContents is not null)
+                {
+                    RemComp<StorageFillComponent>(item.Value);
+                    RemComp<EntityTableContainerFillComponent>(item.Value);
+                }
 
                 EntityManager.InitializeAndStartEntity(item.Value);
             }
 
             // Если предмет заказа имеет в себе заполняемость и является хранилищем
-            if (productProto.TryGetComponent<StorageFillComponent>(out var storageFill)
+            if (orderContents is not null
                 && TryComp<EntityStorageComponent>(item, out var crateEntityStorage))
             {
                 nextCrate = item;
 
                 // Избыток предметов при заполнении
                 var entitiesExcess = new List<string>();
-                bool doExcessFill = false;
 
                 if (excessItemsIn is not null) // Если предметы из избытка были переданы в функцию — помещаем их первыми
                     foreach (var excessItem in excessItemsIn)
-                        _storage.Insert(item.Value, Spawn(excessItem), out var stacked);
+                        _entityStorage.Insert(Spawn(excessItem), item.Value);
 
-                // Проходимся по всему содержимому StorageFill и помещаем в ящик, если цикл не был закончен и при этом места уже нету
-                // То весь избыток отправляется в список который передаётся на выход из функции для следующего круга
-                var spawns = EntitySpawnCollection.GetSpawns(storageFill.Contents, _random);
-                foreach (var contentItem in spawns)
+                // Всё, что не поместилось, передаётся для заполнения следующего ящика.
+                foreach (var contentItem in orderContents)
                 {
-                    if (crateEntityStorage.Contents.Count >= crateEntityStorage.Capacity && spawns.Count <= crateEntityStorage.Capacity)
-                        doExcessFill = true;
-
-                    if (doExcessFill)
+                    if (crateEntityStorage.Contents.Count >= crateEntityStorage.Capacity && orderContents.Count <= crateEntityStorage.Capacity)
                     {
                         entitiesExcess.Add(contentItem);
                         continue;
@@ -892,7 +807,22 @@ namespace Content.Server.Cargo.Systems
                 }
 
                 if (entitiesExcess.Count != 0)
+                {
+                    // Последний заказ тоже может переполнить предыдущий ящик, поэтому остаток можно сразу отправить в новый ящик
+                    if (order.NumDispatched + 1 >= order.OrderQuantity && previousCrate is not null)
+                    {
+                        return FulfillOrder(order,
+                            account,
+                            spawn,
+                            paperProto,
+                            out nextCrate,
+                            out excessItemsOut,
+                            excessItemsIn: entitiesExcess,
+                            addOrderContents: false);
+                    }
+
                     excessItemsOut = entitiesExcess;
+                }
             }
 
 
@@ -927,12 +857,12 @@ namespace Content.Server.Cargo.Systems
                             ("orderNumber", order.OrderId),
                             ("itemName", itemName),
                             ("orderQuantity", order.OrderQuantity),
-                            ("requester", order.Requester),
-                            ("destination", string.IsNullOrWhiteSpace(order.DeliveryDestination) ? Loc.GetString("cargo-console-paper-delivery-destination-default") : order.DeliveryDestination), // CorvaxGoob-CargoFeatures
-                            ("note", string.IsNullOrWhiteSpace(order.Note) ? Loc.GetString("cargo-console-paper-note-default") : order.Note), // CorvaxGoob-CargoFeatures
+                            ("requester", FormattedMessage.EscapeText(order.Requester ?? string.Empty)),
+                            ("destination", string.IsNullOrWhiteSpace(order.DeliveryDestination) ? Loc.GetString("cargo-console-paper-delivery-destination-default") : FormattedMessage.EscapeText(order.DeliveryDestination)), // CorvaxGoob-CargoFeatures
+                            ("note", string.IsNullOrWhiteSpace(order.Note) ? Loc.GetString("cargo-console-paper-note-default") : FormattedMessage.EscapeText(order.Note)), // CorvaxGoob-CargoFeatures
                             ("account", Loc.GetString(accountProto.Name)),
                             ("accountcode", Loc.GetString(accountProto.Code)),
-                            ("approver", string.IsNullOrWhiteSpace(order.Approver) ? Loc.GetString("cargo-console-paper-approver-default") : order.Approver)));
+                            ("approver", string.IsNullOrWhiteSpace(order.Approver) ? Loc.GetString("cargo-console-paper-approver-default") : FormattedMessage.EscapeText(order.Approver))));
 
                     // attempt to attach the label to the item
                     if (TryComp<PaperLabelComponent>(item, out var label))
@@ -952,6 +882,35 @@ namespace Content.Server.Cargo.Systems
             return FulfillOrder(order, account, spawn, paperProto, out _, out _);
         }
 
+
+        // CorvaxGoob-CargoFeatures : Получение содержимого товара для объединения оптовых заказов
+        private List<string>? GetBulkOrderContents(EntityPrototype productProto)
+        {
+            if (productProto.TryGetComponent<StorageFillComponent>(out var storageFill, Factory)) // удалить блок с удалением компонента
+            {
+                return EntitySpawnCollection.GetSpawns(storageFill.Contents, _random);
+            }
+
+            if (!productProto.TryGetComponent<EntityTableContainerFillComponent>(out var containerFill, Factory))
+            {
+                return null;
+            }
+
+            var containers = containerFill.Containers;
+
+            if (containers.Count != 1
+                || !containers.TryGetValue(
+                    SharedEntityStorageSystem.ContainerName,
+                    out var entityTable))
+            {
+                return null;
+            }
+
+            return _entityTable.GetSpawns(entityTable)
+                .Select(prototype => prototype.Id)
+                .ToList();
+        }
+
         public List<ProtoId<CargoProductPrototype>> GetAvailableProducts(Entity<CargoOrderConsoleComponent> ent)
         {
             if (_station.GetOwningStation(ent) is not { } station ||
@@ -964,10 +923,15 @@ namespace Content.Server.Cargo.Systems
 
             // Note that a market must be both on the station and on the console to be available.
             var markets = ent.Comp.AllowedGroups.Intersect(db.Markets).ToList();
+            var hiddenEv = new GetHiddenCargoProductsEvent(new HashSet<string>()); // Goobstation
+            RaiseLocalEvent(ref hiddenEv); // Goobstation
             foreach (var product in _protoMan.EnumeratePrototypes<CargoProductPrototype>())
             {
                 if (!markets.Contains(product.Group))
                     continue;
+
+                if (hiddenEv.Hidden.Contains(product.ID)) // Goobstation
+                    continue; // Goobstation
 
                 products.Add(product.ID);
             }

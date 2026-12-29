@@ -1,13 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Celene <4323352+CuteMoonGod@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Celene <maurice_riepert94@web.de>
-// SPDX-FileCopyrightText: 2024 Mervill <mervills.email@gmail.com>
-// SPDX-FileCopyrightText: 2024 Plykiya <58439124+Plykiya@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Scribbles0 <91828755+Scribbles0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
@@ -40,26 +30,30 @@ using System.Diagnostics;
 using System.Linq;
 using System.Net.Http.Headers;
 using System.Numerics;
+using Content.Shared.Damage.Components;
+using Content.Shared._CorvaxGoob.Hostage;
 
 namespace Content.Goobstation.Shared.Execution;
 
 /// <summary>
 ///     verb for executing with guns
 /// </summary>
-public sealed class SharedGunExecutionSystem : EntitySystem
+public sealed partial class SharedGunExecutionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedSuicideSystem _suicide = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedExecutionSystem _execution = default!;
-    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedSuicideSystem _suicide = default!;
+    [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private SharedExecutionSystem _execution = default!;
+    [Dependency] private SharedGunSystem _gunSystem = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedHostageSystem _hostage = default!;
 
     private const float GunExecutionTime = 4.0f;
 
@@ -82,20 +76,45 @@ public sealed class SharedGunExecutionSystem : EntitySystem
         var victim = args.Target;
         var gunexecutiontime = component.GunExecutionTime;
 
+        // CorvaxGoob-Start
         if (HasComp<GunExecutionBlacklistComponent>(weapon)
-            || HasComp<PacifismAllowedGunComponent>(weapon)
-            || !CanExecuteWithGun(weapon, victim, attacker))
+            || HasComp<PacifismAllowedGunComponent>(weapon))
             return;
 
-        UtilityVerb verb = new()
+        if (CanExecuteWithGun(weapon, victim, attacker))
         {
-            Act = () => TryStartGunExecutionDoafter(weapon, victim, attacker, gunexecutiontime),
-            Impact = LogImpact.High,
-            Text = Loc.GetString("execution-verb-name"),
-            Message = Loc.GetString("execution-verb-message"),
-        };
+            UtilityVerb verb = new()
+            {
+                Act = () => TryStartGunExecutionDoafter(weapon, victim, attacker, gunexecutiontime),
+                Impact = LogImpact.High,
+                Text = Loc.GetString("execution-verb-name"),
+                Message = Loc.GetString("execution-verb-message"),
+            };
 
-        args.Verbs.Add(verb);
+            args.Verbs.Add(verb);
+        }
+
+        if (_hostage.CanHostage(attacker, victim, weapon))
+        {
+            var pos = _xform.GetWorldPosition(attacker);
+            var posHostage = _xform.GetWorldPosition(victim);
+
+            var distance = (pos - posHostage).Length();
+
+            if (distance <= SharedHostageSystem.MinDistance)
+            {
+                UtilityVerb hostageVerb = new()
+                {
+                    Act = () => _hostage.TryTakeHostage(attacker, victim, uid),
+                    Impact = LogImpact.High,
+                    Text = Loc.GetString("hostage-take-verb-name"),
+                    Message = Loc.GetString("hostage-take-verb-message"),
+                };
+
+                args.Verbs.Add(hostageVerb);
+            }
+        }
+        // CorvaxGoob-Start-End
     }
 
     private bool CanExecuteWithGun(EntityUid weapon, EntityUid victim, EntityUid user)
@@ -239,11 +258,11 @@ public sealed class SharedGunExecutionSystem : EntitySystem
                 }
 
                 if (ammoUid != null)
-                    Del(ammoUid);
+                    PredictedDel(ammoUid.Value); // Trauma - ammo spawning is predicted
                 break;
         }
 
-        if (HasComp<HitscanBatteryAmmoProviderComponent>(weapon)) // Almost all hitscans are heat so this should work fine 
+        if (HasComp<BatteryAmmoProviderComponent>(weapon)) // Almost all hitscans are heat so this should work fine
             mainDamageType = "Heat";
 
         var prev = _combat.IsInCombatMode(attacker);

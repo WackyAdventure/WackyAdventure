@@ -1,14 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
@@ -42,7 +31,7 @@ using Content.Shared.Cluwne;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Lavaland.Movement;
 using Content.Shared.Ghost;
 using Content.Shared.Gibbing.Events;
@@ -98,6 +87,8 @@ using Robust.Shared.Timing;
 using Content.Shared.Actions.Components;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard;
 
@@ -107,7 +98,6 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IMapManager MapManager = default!;
     [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
@@ -193,20 +183,40 @@ public abstract class SharedSpellsSystem : EntitySystem
         SubscribeAllEvent<SetSwapSecondaryTarget>(OnSwapSecondaryTarget);
     }
 
-    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev)
+    // CorvaxGoob-fix-sec-start
+    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev, EntitySessionEventArgs args)
     {
-        var action = GetEntity(ev.Action);
-        var target = GetEntity(ev.Target);
+        if (args.SenderSession.AttachedEntity is not { } user)
+            return;
 
-        if (!TryComp(action, out SwapSpellComponent? swap))
+        var action = GetEntity(ev.Action);
+
+        if (!TryComp(action, out ActionComponent? actionComp)
+            || actionComp.AttachedEntity != user
+            || !TryComp(action, out SwapSpellComponent? swap))
             return;
 
         if (!swap.AllowSecondaryTarget)
             return;
 
-        swap.SecondaryTarget = target;
+        if (ev.Target is not { } netTarget)
+        {
+            swap.SecondaryTarget = null;
+            Dirty(action, swap);
+            return;
+        }
+
+        if (!TryGetEntity(netTarget, out var target) || target is not { } targetUid)
+            return;
+
+        if (!TryComp(action, out EntityTargetActionComponent? entityTarget)
+            || !Actions.ValidateEntityTarget(user, targetUid, (action, entityTarget)))
+            return;
+
+        swap.SecondaryTarget = targetUid;
         Dirty(action, swap);
     }
+    // CorvaxGoob-fix-sec-end
 
     #region Spells
 
@@ -247,7 +257,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         {
             Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
             _jitter.DoJitter(ev.Target, ev.JitterStutterDuration, true, status: status);
-            _stutter.DoStutter(ev.Target, ev.JitterStutterDuration, true, status);
+            _stutter.DoStutter(ev.Target, ev.JitterStutterDuration, true);
         }
 
         var targetWizard = HasComp<WizardComponent>(ev.Target) || HasComp<ApprenticeComponent>(ev.Target);
@@ -415,9 +425,8 @@ public abstract class SharedSpellsSystem : EntitySystem
 
             range = MathF.Max(1f, range);
 
-            Damageable.TryChangeDamage(target,
+            Damageable.ChangeDamage((target, damageable),
                 ev.Damage / range,
-                damageable: damageable,
                 origin: ev.Performer,
                 targetPart: TargetBodyPart.All);
 
@@ -781,7 +790,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (held != null && held == summons.Entity)
             return;
 
-        if (!Exists(summons.Entity) || !TryComp(summons.Entity.Value, out TransformComponent? xform))
+        if (!Exists(summons.Entity) || !TryComp(summons.Entity.Value, out TransformComponent? xform) || xform.MapID == MapId.Nullspace)
         {
             if (ItemValid(held))
                 MarkItem(held.Value);
@@ -879,7 +888,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         var box = Box2.CenteredAround(mapPos.Position, new Vector2(range, range));
         var circle = new Circle(mapPos.Position, range);
         var grids = new List<Entity<MapGridComponent>>();
-        MapManager.FindGridsIntersecting(mapPos.MapId, box, ref grids);
+        Map.FindGridsIntersecting(mapPos.MapId, box, ref grids);
 
         bool IsTileValid((EntityCoordinates, TileRef) data)
         {
@@ -1032,8 +1041,12 @@ public abstract class SharedSpellsSystem : EntitySystem
 
         Swap(ev.Performer, userXform, ev.Target, targetXform, ev.Sound, ev.Effect);
 
+        // CorvaxGoob-fix-sec-start
         if (swap.SecondaryTarget != null && Exists(swap.SecondaryTarget) &&
-            swap.SecondaryTarget.Value != ev.Target && swap.SecondaryTarget.Value != ev.Performer)
+            swap.SecondaryTarget.Value != ev.Target && swap.SecondaryTarget.Value != ev.Performer &&
+            !IsTouchSpellDenied(swap.SecondaryTarget.Value) &&
+            TryComp(ev.Action, out EntityTargetActionComponent? entityTarget) &&
+            Actions.ValidateEntityTarget(ev.Performer, swap.SecondaryTarget.Value, (ev.Action, entityTarget)))
         {
             var secondaryTarget = swap.SecondaryTarget.Value;
             var secondaryTargetXform = Transform(secondaryTarget);
@@ -1042,6 +1055,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 TransformSystem.InRange((ev.Performer, userXform), (secondaryTarget, secondaryTargetXform), ev.Range))
                 Swap(secondaryTarget, secondaryTargetXform, ev.Target, targetXform, ev.Sound, ev.Effect, false);
         }
+        // CorvaxGoob-fix-sec-end
 
         swap.SecondaryTarget = null;
         Dirty(ev.Action, swap);
@@ -1097,7 +1111,7 @@ public abstract class SharedSpellsSystem : EntitySystem
 
             Popup(ev.Performer, "spell-soul-tap-dead-message-user", PopupType.LargeCaution);
 
-            var dmg = Damageable.TryChangeDamage(ev.Performer,
+            var dmg = Damageable.ChangeDamage(ev.Performer,
                 new DamageSpecifier(ProtoMan.Index(ev.KillDamage), 666),
                 true);
             if ((dmg == null || dmg.GetTotal() < 1) && Timing.IsFirstTimePredicted)
@@ -1171,7 +1185,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                     basicAmmoComp is { Count: not null, Capacity: not null } &&
                     basicAmmoComp.Count < basicAmmoComp.Capacity)
                 {
-                    _gunSystem.UpdateBasicEntityAmmoCount(item, basicAmmoComp.Capacity.Value, basicAmmoComp);
+                    _gunSystem.UpdateBasicEntityAmmoCount((item, basicAmmoComp), basicAmmoComp.Capacity.Value);
                     PopupCharged(item, ev.Performer);
                     break;
                 }
@@ -1455,7 +1469,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         var mapCoords = TransformSystem.ToMapCoordinates(coords);
 
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
-        var spawnCoords = MapManager.TryFindGridAt(mapCoords, out var gridUid, out _)
+        var spawnCoords = Map.TryFindGridAt(mapCoords, out var gridUid, out _)
             ? TransformSystem.WithEntityId(coords, gridUid)
             : new(Map.GetMapOrInvalid(mapCoords.MapId), mapCoords.Position);
 
