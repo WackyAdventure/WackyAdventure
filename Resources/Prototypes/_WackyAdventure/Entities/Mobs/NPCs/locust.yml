@@ -51,7 +51,7 @@
     speedModifierThresholds:
       10: 0.75
   - type: Damageable
-    damageContainer: FlimsyMetallic
+    damageContainer: InorganicMetaphysical
   - type: MeleeWeapon
     hidden: true
     altDisarm: false
